@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SQL Practice — DBMS Hub</title>
+  <link rel="stylesheet" href="../css/styles.css">
+</head>
+<body>
+
+<nav>
+  <div class="nav-inner">
+    <div class="nav-logo"><a href="../index.html" style="text-decoration:none;color:inherit;">DBMS<span>/</span>SQL</a></div>
+    <div class="nav-links">
+      <a href="../index.html">Home</a>
+      <a href="../theory/chapter1.html">Theory</a>
+      <a href="sql-practice.html" class="active">SQL Practice</a>
+      <a href="../labs/lab-exercises.html">Lab Exercises</a>
+      <a href="../playground/sql-playground.html">Playground</a>
+      <a href="../revision/cheat-sheet.html">Revision</a>
+    </div>
+    <button class="hamburger"><span></span><span></span><span></span></button>
+  </div>
+  <div class="mobile-menu">
+    <a href="../index.html">Home</a>
+    <a href="../theory/chapter1.html">Theory</a>
+    <a href="sql-practice.html">SQL Practice</a>
+    <a href="../labs/lab-exercises.html">Lab Exercises</a>
+    <a href="../playground/sql-playground.html">Playground</a>
+    <a href="../revision/cheat-sheet.html">Revision</a>
+  </div>
+</nav>
+
+<main>
+  <div class="container">
+    <div class="two-col" style="padding: 3rem 0;">
+      <aside class="sidebar">
+        <div class="sidebar-nav">
+          <div class="sidebar-nav-title">SQL Topics</div>
+          <a href="#basics">SQL Basics</a>
+          <a href="#ddl">DDL</a>
+          <a href="#dml">DML</a>
+          <a href="#constraints">Constraints</a>
+          <a href="#joins">Joins</a>
+          <a href="#aggregate">Aggregate</a>
+        </div>
+        <div style="margin-top:1.5rem;">
+          <a href="../playground/sql-playground.html" class="btn btn-primary" style="width:100%;display:block;text-align:center;">Open Playground ↗</a>
+        </div>
+      </aside>
+
+      <div>
+        <div class="page-header">
+          <div class="label">SQL Practice</div>
+          <h1>SQL Topics &amp; Examples</h1>
+          <p>Structured examples and practice problems for each SQL topic. Click any query to copy it, then try it in the <a href="../playground/sql-playground.html">Playground</a>.</p>
+        </div>
+
+        <!-- ---- SQL BASICS ---- -->
+        <div class="content-section" id="basics">
+          <h2>SQL Basics</h2>
+          <p>SQL is case-insensitive for keywords, but values are case-sensitive. Statements end with a semicolon. Comments start with <code class="inline-code">--</code>.</p>
+          <h3>Basic SELECT Syntax</h3>
+          <div class="code-block">
+            <div class="code-header"><span class="code-lang">SQL</span><button class="copy-btn">Copy</button></div>
+            <pre><span class="kw">SELECT</span> column1, column2   <span class="cm">-- choose columns (* for all)</span>
+<span class="kw">FROM</span>   table_name         <span class="cm">-- source table</span>
+<span class="kw">WHERE</span>  condition          <span class="cm">-- filter rows</span>
+<span class="kw">GROUP BY</span> column           <span class="cm">-- group results</span>
+<span class="kw">HAVING</span> group_condition    <span class="cm">-- filter groups</span>
+<span class="kw">ORDER BY</span> column <span class="kw">ASC</span>|<span class="kw">DESC</span>; <span class="cm">-- sort result</span></pre>
+          </div>
+
+          <div class="practice-box">
+            <div class="practice-header">
+              <span>Practice Problems — SQL Basics</span>
+              <span class="tag">STUDENT table</span>
+            </div>
+            <div class="practice-body">
+              <p>Use the STUDENT(SID, NAME, AGE, DEPT) table:</p>
+              <ol>
+                <li>List all students.</li>
+                <li>List names of students in the 'CSE' department.</li>
+                <li>List students whose names start with 'A'.</li>
+                <li>List students aged between 18 and 22, sorted by name.</li>
+                <li>List distinct departments from the STUDENT table.</li>
+              </ol>
+            </div>
+          </div>
+
+          <button class="collapsible-trigger">Suggested Solutions <span class="collapsible-icon">▼</span></button>
+          <div class="collapsible-body">
+            <div class="code-block" style="margin-top:0;">
+              <div class="code-header"><span class="code-lang">SQL</span><button class="copy-btn">Copy</button></div>
+              <pre><span class="cm">-- 1.</span>
+<span class="kw">SELECT</span> * <span class="kw">FROM</span> STUDENT;
+
+<span class="cm">-- 2.</span>
+<span class="kw">SELECT</span> NAME <span class="kw">FROM</span> STUDENT <span class="kw">WHERE</span> DEPT = <span class="str">'CSE'</span>;
+
+<span class="cm">-- 3.</span>
+<span class="kw">SELECT</span> * <span class="kw">FROM</span> STUDENT <span class="kw">WHERE</span> NAME <span class="kw">LIKE</span> <span class="str">'A%'</span>;
+
+<span class="cm">-- 4.</span>
+<span class="kw">SELECT</span> * <span class="kw">FROM</span> STUDENT
+<span class="kw">WHERE</span> AGE <span class="kw">BETWEEN</span> 18 <span class="kw">AND</span> 22
+<span class="kw">ORDER BY</span> NAME;
+
+<span class="cm">-- 5.</span>
+<span class="kw">SELECT DISTINCT</span> DEPT <span class="kw">FROM</span> STUDENT;</pre>
+            </div>
+          </div>
+        </div>
+
+        <!-- ---- DDL ---- -->
+        <div class="content-section" id="ddl">
+          <h2>DDL — Data Definition Language</h2>
+          <p>DDL defines and modifies the database schema. DDL operations are auto-committed — they cannot be rolled back in Oracle.</p>
+          <div class="code-block">
+            <div class="code-header"><span class="code-lang">SQL — Oracle DDL</span><button class="copy-btn">Copy</button></div>
+            <pre><span class="cm">-- Create a table</span>
+<span class="kw">CREATE TABLE</span> EMPLOYEE (
+  EMP_NO   <span class="tp">NUMBER</span>(5)     <span class="kw">PRIMARY KEY</span>,
+  EMP_NAME <span class="tp">VARCHAR2</span>(50) <span class="kw">NOT NULL</span>,
+  ADDRESS  <span class="tp">VARCHAR2</span>(100),
+  SALARY   <span class="tp">NUMBER</span>(10,2) <span class="kw">DEFAULT</span> 10000,
+  DEPT_NO  <span class="tp">NUMBER</span>(3)    <span class="kw">REFERENCES</span> DEPARTMENT(DEPT_NO)
+);
+
+<span class="cm">-- Add a column</span>
+<span class="kw">ALTER TABLE</span> EMPLOYEE <span class="kw">ADD</span> (PHONE <span class="tp">VARCHAR2</span>(15));
+
+<span class="cm">-- Rename a column (Oracle 9i+)</span>
+<span class="kw">ALTER TABLE</span> EMPLOYEE <span class="kw">RENAME COLUMN</span> ADDRESS <span class="kw">TO</span> EMP_ADDRESS;
+
+<span class="cm">-- Drop a table</span>
+<span class="kw">DROP TABLE</span> EMPLOYEE;
+
+<span class="cm">-- View table structure</span>
+<span class="kw">DESCRIBE</span> EMPLOYEE;</pre>
+          </div>
+
+          <div class="practice-box">
+            <div class="practice-header"><span>DDL Practice</span></div>
+            <div class="practice-body">
+              <ol>
+                <li>Create a COURSE table with CID (PK, NUMBER), CNAME (VARCHAR2, NOT NULL), CREDITS (NUMBER, check &gt; 0).</li>
+                <li>Add a column INSTRUCTOR (VARCHAR2(50)) to COURSE.</li>
+                <li>Modify CNAME to VARCHAR2(100).</li>
+                <li>Drop the INSTRUCTOR column.</li>
+                <li>Rename COURSE to COURSES.</li>
+              </ol>
+            </div>
+          </div>
+        </div>
+
+        <!-- ---- DML ---- -->
+        <div class="content-section" id="dml">
+          <h2>DML — Data Manipulation Language</h2>
+          <div class="code-block">
+            <div class="code-header"><span class="code-lang">SQL — Oracle DML</span><button class="copy-btn">Copy</button></div>
+            <pre><span class="cm">-- INSERT</span>
+<span class="kw">INSERT INTO</span> STUDENT <span class="kw">VALUES</span> (1, <span class="str">'Alice'</span>, 20, <span class="str">'CSE'</span>);
+<span class="kw">INSERT INTO</span> STUDENT (SID, NAME) <span class="kw">VALUES</span> (2, <span class="str">'Bob'</span>);
+
+<span class="cm">-- UPDATE</span>
+<span class="kw">UPDATE</span> STUDENT <span class="kw">SET</span> DEPT = <span class="str">'IT'</span> <span class="kw">WHERE</span> SID = 2;
+<span class="kw">UPDATE</span> STUDENT <span class="kw">SET</span> AGE = AGE + 1;  <span class="cm">-- increment all</span>
+
+<span class="cm">-- DELETE</span>
+<span class="kw">DELETE FROM</span> STUDENT <span class="kw">WHERE</span> SID = 2;
+
+<span class="cm">-- TCL — commit or undo changes</span>
+<span class="kw">SAVEPOINT</span> sp1;
+<span class="kw">DELETE FROM</span> STUDENT <span class="kw">WHERE</span> DEPT = <span class="str">'CSE'</span>;
+<span class="kw">ROLLBACK TO</span> sp1;   <span class="cm">-- undo the delete</span>
+<span class="kw">COMMIT</span>;            <span class="cm">-- permanently save</span></pre>
+          </div>
+
+          <div class="practice-box">
+            <div class="practice-header"><span>DML Practice</span></div>
+            <div class="practice-body">
+              <ol>
+                <li>Insert 5 employees into the EMPLOYEE table.</li>
+                <li>Update the salary of all employees in department 10 to 25000.</li>
+                <li>Delete employees whose salary is less than 5000.</li>
+                <li>Use SAVEPOINT to undo a DELETE operation without undoing an INSERT.</li>
+                <li>Transfer all students from 'CSE' to 'IT' department using a single UPDATE.</li>
+              </ol>
+            </div>
+          </div>
+        </div>
+
+        <!-- ---- CONSTRAINTS ---- -->
+        <div class="content-section" id="constraints">
+          <h2>Constraints</h2>
+          <div class="code-block">
+            <div class="code-header"><span class="code-lang">SQL — Constraints</span><button class="copy-btn">Copy</button></div>
+            <pre><span class="kw">CREATE TABLE</span> EMPLOYEE (
+  EMP_NO  <span class="tp">NUMBER</span>(5)
+    <span class="kw">CONSTRAINT</span> emp_pk <span class="kw">PRIMARY KEY</span>,           <span class="cm">-- named PK</span>
+  NAME    <span class="tp">VARCHAR2</span>(50) <span class="kw">NOT NULL</span>,             <span class="cm">-- not null</span>
+  GENDER  <span class="tp">CHAR</span>(1)
+    <span class="kw">CONSTRAINT</span> chk_gender <span class="kw">CHECK</span> (GENDER <span class="kw">IN</span> (<span class="str">'M'</span>,<span class="str">'F'</span>)),
+  EMAIL   <span class="tp">VARCHAR2</span>(100) <span class="kw">UNIQUE</span>,              <span class="cm">-- unique</span>
+  SALARY  <span class="tp">NUMBER</span>(10,2) <span class="kw">DEFAULT</span> 10000,        <span class="cm">-- default</span>
+  DEPT_NO <span class="tp">NUMBER</span>(3)
+    <span class="kw">CONSTRAINT</span> fk_dept
+    <span class="kw">REFERENCES</span> DEPARTMENT(DEPT_NO)
+    <span class="kw">ON DELETE CASCADE</span>                        <span class="cm">-- cascade delete</span>
+);
+
+<span class="cm">-- View constraints on a table</span>
+<span class="kw">SELECT</span> * <span class="kw">FROM</span> USER_CONS_COLUMNS
+<span class="kw">WHERE</span> TABLE_NAME = <span class="str">'EMPLOYEE'</span>;
+
+<span class="cm">-- Disable/Enable a constraint</span>
+<span class="kw">ALTER TABLE</span> EMPLOYEE <span class="kw">DISABLE CONSTRAINT</span> chk_gender;
+<span class="kw">ALTER TABLE</span> EMPLOYEE <span class="kw">ENABLE CONSTRAINT</span>  chk_gender;</pre>
+          </div>
+        </div>
+
+        <!-- ---- JOINS ---- -->
+        <div class="content-section" id="joins">
+          <h2>Joins</h2>
+          <p>Joins combine rows from two or more tables based on a related column.</p>
+          <div class="code-block">
+            <div class="code-header"><span class="code-lang">SQL — All Join Types</span><button class="copy-btn">Copy</button></div>
+            <pre><span class="cm">-- Schema: STUDENT(SID, NAME), COURSE(CID, CNAME), ENROLLS(SID, CID, GRADE)</span>
+
+<span class="cm">-- INNER JOIN — only matching rows</span>
+<span class="kw">SELECT</span> S.NAME, C.CNAME, E.GRADE
+<span class="kw">FROM</span> STUDENT S
+<span class="kw">JOIN</span> ENROLLS E <span class="kw">ON</span> S.SID = E.SID
+<span class="kw">JOIN</span> COURSE  C <span class="kw">ON</span> E.CID = C.CID;
+
+<span class="cm">-- LEFT JOIN — all students, even if not enrolled</span>
+<span class="kw">SELECT</span> S.NAME, C.CNAME
+<span class="kw">FROM</span> STUDENT S
+<span class="kw">LEFT JOIN</span> ENROLLS E <span class="kw">ON</span> S.SID = E.SID
+<span class="kw">LEFT JOIN</span> COURSE  C <span class="kw">ON</span> E.CID = C.CID;
+
+<span class="cm">-- Find students NOT enrolled in any course</span>
+<span class="kw">SELECT</span> S.NAME
+<span class="kw">FROM</span> STUDENT S
+<span class="kw">LEFT JOIN</span> ENROLLS E <span class="kw">ON</span> S.SID = E.SID
+<span class="kw">WHERE</span> E.SID <span class="kw">IS NULL</span>;
+
+<span class="cm">-- Self-join: find employee and their manager</span>
+<span class="kw">SELECT</span> E.NAME <span class="str">AS</span> EMPLOYEE, M.NAME <span class="kw">AS</span> MANAGER
+<span class="kw">FROM</span> EMPLOYEE E, EMPLOYEE M
+<span class="kw">WHERE</span> E.MGR_ID = M.EMP_NO;</pre>
+          </div>
+
+          <div class="practice-box">
+            <div class="practice-header"><span>Join Practice — University DB</span></div>
+            <div class="practice-body">
+              <p>Schema: INSTRUCTOR(ID, NAME, DEPT_NAME, SALARY), TEACHES(ID, COURSE_ID), COURSE(COURSE_ID, TITLE, DEPT_NAME)</p>
+              <ol>
+                <li>List all instructors and the courses they teach.</li>
+                <li>Find instructors who have never taught a course.</li>
+                <li>Find students who have taken courses taught by instructor 'Einstein'.</li>
+                <li>List each course with the name of its instructor, if any.</li>
+              </ol>
+            </div>
+          </div>
+        </div>
+
+        <!-- ---- AGGREGATE ---- -->
+        <div class="content-section" id="aggregate">
+          <h2>Aggregate Functions</h2>
+          <div class="code-block">
+            <div class="code-header"><span class="code-lang">SQL — Aggregates</span><button class="copy-btn">Copy</button></div>
+            <pre><span class="cm">-- Built-in aggregate functions</span>
+<span class="kw">SELECT</span>
+  <span class="fn">COUNT</span>(*)          <span class="kw">AS</span> total_rows,
+  <span class="fn">COUNT</span>(SALARY)     <span class="kw">AS</span> non_null_salary,
+  <span class="fn">SUM</span>(SALARY)       <span class="kw">AS</span> total_payroll,
+  <span class="fn">AVG</span>(SALARY)       <span class="kw">AS</span> avg_salary,
+  <span class="fn">MAX</span>(SALARY)       <span class="kw">AS</span> highest,
+  <span class="fn">MIN</span>(SALARY)       <span class="kw">AS</span> lowest
+<span class="kw">FROM</span> EMPLOYEE;
+
+<span class="cm">-- Group by department</span>
+<span class="kw">SELECT</span> DEPT_NAME, <span class="fn">COUNT</span>(*) <span class="kw">AS</span> headcount,
+       <span class="fn">AVG</span>(SALARY) <span class="kw">AS</span> avg_sal
+<span class="kw">FROM</span> INSTRUCTOR
+<span class="kw">GROUP BY</span> DEPT_NAME
+<span class="kw">HAVING</span> <span class="fn">AVG</span>(SALARY) &gt; 42000
+<span class="kw">ORDER BY</span> avg_sal <span class="kw">DESC</span>;
+
+<span class="cm">-- Oracle string functions</span>
+<span class="kw">SELECT</span>
+  <span class="fn">LENGTH</span>(NAME),            <span class="cm">-- length of string</span>
+  <span class="fn">UPPER</span>(NAME),             <span class="cm">-- uppercase</span>
+  <span class="fn">LOWER</span>(NAME),             <span class="cm">-- lowercase</span>
+  <span class="fn">SUBSTR</span>(NAME, 1, 3),      <span class="cm">-- first 3 chars</span>
+  <span class="fn">NVL</span>(SALARY, 0)           <span class="cm">-- replace NULL with 0</span>
+<span class="kw">FROM</span> EMPLOYEE;
+
+<span class="cm">-- Date functions (Oracle)</span>
+<span class="kw">SELECT</span>
+  <span class="fn">TO_CHAR</span>(DOB, <span class="str">'DD-MON-YYYY'</span>),
+  <span class="fn">MONTHS_BETWEEN</span>(<span class="fn">SYSDATE</span>, DOB)/12 <span class="kw">AS</span> AGE_YEARS,
+  <span class="fn">LAST_DAY</span>(DOB)
+<span class="kw">FROM</span> EMPLOYEE;</pre>
+          </div>
+
+          <div class="practice-box">
+            <div class="practice-header"><span>Aggregate Practice</span></div>
+            <div class="practice-body">
+              <ol>
+                <li>Find the department with the maximum average salary.</li>
+                <li>Find all departments where total salary exceeds the average department salary across all departments.</li>
+                <li>Count the number of students enrolled in each course. Display courses with more than 5 students.</li>
+                <li>List instructor names in UPPERCASE and the first 3 characters of their department.</li>
+                <li>Find the age of all employees using their DOB.</li>
+              </ol>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="footer-inner">
+    <div class="footer-left">DBMS / SQL Practice Hub</div>
+    <div class="footer-links">
+      <a href="../index.html">Home</a>
+      <a href="../labs/lab-exercises.html">Labs</a>
+      <a href="../playground/sql-playground.html">Playground</a>
+    </div>
+  </div>
+</footer>
+<script src="../js/script.js"></script>
+</body>
+</html>

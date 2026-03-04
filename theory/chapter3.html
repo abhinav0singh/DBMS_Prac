@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chapter 3 — Entity-Relationship Model</title>
+  <link rel="stylesheet" href="../css/styles.css">
+</head>
+<body>
+
+<nav>
+  <div class="nav-inner">
+    <div class="nav-logo"><a href="../index.html" style="text-decoration:none;color:inherit;">DBMS<span>/</span>SQL</a></div>
+    <div class="nav-links">
+      <a href="../index.html">Home</a>
+      <a href="chapter1.html" class="active">Theory</a>
+      <a href="../practice/sql-practice.html">SQL Practice</a>
+      <a href="../labs/lab-exercises.html">Lab Exercises</a>
+      <a href="../playground/sql-playground.html">Playground</a>
+      <a href="../revision/cheat-sheet.html">Revision</a>
+    </div>
+    <button class="hamburger"><span></span><span></span><span></span></button>
+  </div>
+  <div class="mobile-menu">
+    <a href="../index.html">Home</a>
+    <a href="chapter1.html">Theory</a>
+    <a href="../practice/sql-practice.html">SQL Practice</a>
+    <a href="../labs/lab-exercises.html">Lab Exercises</a>
+    <a href="../playground/sql-playground.html">Playground</a>
+    <a href="../revision/cheat-sheet.html">Revision</a>
+  </div>
+</nav>
+
+<main>
+  <div class="container">
+    <div class="two-col" style="padding: 3rem 0;">
+      <aside class="sidebar">
+        <div class="sidebar-nav">
+          <div class="sidebar-nav-title">Chapters</div>
+          <a href="chapter1.html">01 · Introduction</a>
+          <a href="chapter2.html">02 · Data Models</a>
+          <a href="chapter3.html" class="active">03 · ER Model</a>
+          <a href="chapter4.html">04 · Relational Model</a>
+          <a href="chapter5.html">05 · SQL Intro</a>
+        </div>
+        <div class="sidebar-nav" style="margin-top:1rem;">
+          <div class="sidebar-nav-title">On This Page</div>
+          <a href="#overview">Overview</a>
+          <a href="#entities">Entities</a>
+          <a href="#attributes">Attributes</a>
+          <a href="#relationships">Relationships</a>
+          <a href="#constraints">Constraints</a>
+          <a href="#weak">Weak Entities</a>
+          <a href="#notation">ER Notation</a>
+          <a href="#reduction">ER to Tables</a>
+          <a href="#questions">Revision Q&A</a>
+        </div>
+      </aside>
+
+      <div>
+        <div class="page-header">
+          <div class="label">Chapter 03</div>
+          <h1>Entity-Relationship Model</h1>
+          <p>A high-level conceptual model for database design — entities, attributes, and relationships.</p>
+        </div>
+
+        <div class="content-section" id="overview">
+          <h2>What is the ER Model?</h2>
+          <p>The <strong>Entity-Relationship (ER) Model</strong>, proposed by Peter Chen in 1976, is a high-level conceptual data model used during the database design phase. It describes the structure of a database graphically using an <strong>ER Diagram (ERD)</strong>.</p>
+          <p>The ER model is database-independent and serves as an intermediate step between requirements analysis and the actual relational schema.</p>
+          <div class="info-box">
+            <div class="info-title">Design Process</div>
+            <p>Requirements → <strong>ER Diagram</strong> → Relational Schema → SQL Tables</p>
+          </div>
+        </div>
+
+        <div class="content-section" id="entities">
+          <h2>Entities and Entity Sets</h2>
+          <div class="def-list">
+            <div class="def-item"><div class="def-term">Entity</div><div class="def-desc">A "thing" or object in the real world that is distinguishable from other objects. E.g., a specific student, a specific course.</div></div>
+            <div class="def-item"><div class="def-term">Entity Type</div><div class="def-desc">A category or class of entities with the same properties. E.g., STUDENT, COURSE, EMPLOYEE.</div></div>
+            <div class="def-item"><div class="def-term">Entity Set</div><div class="def-desc">The collection of all entities of a particular entity type at a given point in time.</div></div>
+            <div class="def-item"><div class="def-term">Strong Entity</div><div class="def-desc">Exists independently — has its own key attribute. Represented by a rectangle in ER diagrams.</div></div>
+            <div class="def-item"><div class="def-term">Weak Entity</div><div class="def-desc">Cannot exist without a related entity — no key of its own. Represented by a double rectangle.</div></div>
+          </div>
+        </div>
+
+        <div class="content-section" id="attributes">
+          <h2>Attributes</h2>
+          <p>An <strong>attribute</strong> is a property or characteristic of an entity type. Each entity has a value for each of its attributes.</p>
+          <div class="def-list">
+            <div class="def-item"><div class="def-term">Simple</div><div class="def-desc">Cannot be divided further. E.g., Age, Salary. (Oval in ER diagram)</div></div>
+            <div class="def-item"><div class="def-term">Composite</div><div class="def-desc">Can be divided into sub-attributes. E.g., Name → {FirstName, LastName}. (Oval with child ovals)</div></div>
+            <div class="def-item"><div class="def-term">Single-Valued</div><div class="def-desc">Has only one value per entity. E.g., SSN, DateOfBirth.</div></div>
+            <div class="def-item"><div class="def-term">Multi-Valued</div><div class="def-desc">Can have multiple values per entity. E.g., PhoneNumbers, Skills. (Double oval)</div></div>
+            <div class="def-item"><div class="def-term">Derived</div><div class="def-desc">Can be computed from other attributes. E.g., Age from DateOfBirth. (Dashed oval)</div></div>
+            <div class="def-item"><div class="def-term">Key Attribute</div><div class="def-desc">Uniquely identifies each entity in the entity set. E.g., SID, EmpNo. (Underlined in oval)</div></div>
+            <div class="def-item"><div class="def-term">NULL Attribute</div><div class="def-desc">Value is unknown or not applicable for a particular entity.</div></div>
+          </div>
+        </div>
+
+        <div class="content-section" id="relationships">
+          <h2>Relationships and Relationship Sets</h2>
+          <div class="def-list">
+            <div class="def-item"><div class="def-term">Relationship</div><div class="def-desc">An association among two or more entities. E.g., Student "enrolls in" Course.</div></div>
+            <div class="def-item"><div class="def-term">Relationship Type</div><div class="def-desc">A named association between entity types. E.g., ENROLLS, TEACHES, MANAGES.</div></div>
+            <div class="def-item"><div class="def-term">Degree</div><div class="def-desc">Number of entity types participating: Unary (1), Binary (2 — most common), Ternary (3).</div></div>
+            <div class="def-item"><div class="def-term">Role</div><div class="def-desc">The function an entity plays in a relationship. Important in recursive (unary) relationships.</div></div>
+          </div>
+          <h3>Relationship Attributes</h3>
+          <p>Relationships can themselves have attributes. For example, the ENROLLS relationship between STUDENT and COURSE may have a <em>Grade</em> attribute — it belongs to neither entity alone but to the combination.</p>
+        </div>
+
+        <div class="content-section" id="constraints">
+          <h2>Structural Constraints</h2>
+          <h3>Cardinality Ratios</h3>
+          <p>Cardinality defines how many entities on one side can be associated with entities on the other side:</p>
+          <div class="def-list">
+            <div class="def-item"><div class="def-term">1:1 (One-to-One)</div><div class="def-desc">Each entity in A is associated with at most one entity in B, and vice versa. E.g., Employee manages Department.</div></div>
+            <div class="def-item"><div class="def-term">1:N (One-to-Many)</div><div class="def-desc">One entity in A can be associated with many entities in B, but each entity in B has at most one in A. E.g., Department has many Employees.</div></div>
+            <div class="def-item"><div class="def-term">M:N (Many-to-Many)</div><div class="def-desc">Many entities in A can be associated with many entities in B. E.g., Students enroll in many Courses; Courses have many Students.</div></div>
+          </div>
+          <h3>Participation Constraints</h3>
+          <div class="def-list">
+            <div class="def-item"><div class="def-term">Total Participation</div><div class="def-desc">Every entity in the entity set must participate in at least one relationship instance. (Double line in ER diagram)</div></div>
+            <div class="def-item"><div class="def-term">Partial Participation</div><div class="def-desc">Some entities may not participate in any relationship instance. (Single line in ER diagram)</div></div>
+          </div>
+        </div>
+
+        <div class="content-section" id="weak">
+          <h2>Weak Entity Types</h2>
+          <p>A <strong>weak entity type</strong> does not have a key attribute of its own. It depends on an <em>identifying (owner) entity type</em> and an <em>identifying relationship</em>.</p>
+          <ul>
+            <li>Represented by a <strong>double rectangle</strong></li>
+            <li>Has a <strong>partial key</strong> (discriminator) — underlined with dashed line</li>
+            <li>Identifying relationship shown with <strong>double diamond</strong></li>
+          </ul>
+          <div class="info-box mt-sm">
+            <div class="info-title">Example</div>
+            <p>DEPENDENT (weak) is identified by the EMPLOYEE (strong) it belongs to + its own Name. The relationship DEPENDS_ON is the identifying relationship.</p>
+          </div>
+        </div>
+
+        <div class="content-section" id="notation">
+          <h2>ER Diagram Notation Summary</h2>
+          <div class="def-list">
+            <div class="def-item"><div class="def-term">Rectangle</div><div class="def-desc">Entity type (strong)</div></div>
+            <div class="def-item"><div class="def-term">Double Rectangle</div><div class="def-desc">Weak entity type</div></div>
+            <div class="def-item"><div class="def-term">Diamond</div><div class="def-desc">Relationship type</div></div>
+            <div class="def-item"><div class="def-term">Double Diamond</div><div class="def-desc">Identifying relationship for weak entity</div></div>
+            <div class="def-item"><div class="def-term">Oval</div><div class="def-desc">Attribute</div></div>
+            <div class="def-item"><div class="def-term">Double Oval</div><div class="def-desc">Multi-valued attribute</div></div>
+            <div class="def-item"><div class="def-term">Dashed Oval</div><div class="def-desc">Derived attribute</div></div>
+            <div class="def-item"><div class="def-term">Underline</div><div class="def-desc">Key attribute</div></div>
+            <div class="def-item"><div class="def-term">Double Line</div><div class="def-desc">Total participation</div></div>
+            <div class="def-item"><div class="def-term">Single Line</div><div class="def-desc">Partial participation</div></div>
+          </div>
+        </div>
+
+        <div class="content-section" id="reduction">
+          <h2>Reduction of ER Diagram to Tables</h2>
+          <h3>Strong Entity Types</h3>
+          <p>Create a table with all simple attributes. Decompose composite attributes into their components.</p>
+          <div class="schema-box">PERSON(<span class="underline">PersonID</span>, FirstName, LastName, Email)</div>
+
+          <h3>Multi-Valued Attributes</h3>
+          <p>Create a separate table for the multi-valued attribute, with the parent entity's key as foreign key.</p>
+          <div class="schema-box">PERSON(<span class="underline">PersonID</span>, Name)
+PHONES(<span class="underline">PhoneID</span>, <em>PersonID</em>, PhoneNumber)</div>
+
+          <h3>1:1 Relationships</h3>
+          <p>Add the key of one entity as a foreign key in the other's table (choose the total participation side).</p>
+          <div class="schema-box">EMPLOYEE(<span class="underline">EmpNo</span>, Name, <em>DeptNo</em>)
+DEPARTMENT(<span class="underline">DeptNo</span>, DeptName)</div>
+
+          <h3>1:N Relationships</h3>
+          <p>Add the key of the "1" side entity as a foreign key in the "N" side entity's table.</p>
+          <div class="schema-box">DEPARTMENT(<span class="underline">DeptNo</span>, DeptName)
+EMPLOYEE(<span class="underline">EmpNo</span>, Name, <em>DeptNo</em>)</div>
+
+          <h3>M:N Relationships</h3>
+          <p>Create a new junction table with the keys of both entity types as a composite primary key.</p>
+          <div class="schema-box">STUDENT(<span class="underline">SID</span>, Name)
+COURSE(<span class="underline">CID</span>, CourseName)
+ENROLLS(<span class="underline"><em>SID</em></span>, <span class="underline"><em>CID</em></span>, Grade)</div>
+        </div>
+
+        <div class="content-section" id="questions">
+          <h2>Revision Questions</h2>
+          <ul class="questions-list">
+            <li>What is an ER model? What is its purpose in database design?</li>
+            <li>Differentiate between entity, entity type, and entity set with examples.</li>
+            <li>Explain the different types of attributes in the ER model with examples and ER notation.</li>
+            <li>What is the difference between a strong entity and a weak entity?</li>
+            <li>Explain cardinality ratios 1:1, 1:N, and M:N with real-world examples.</li>
+            <li>What is the difference between total and partial participation constraints?</li>
+            <li>List the ER diagram symbols and explain what each represents.</li>
+            <li>How is an M:N relationship converted to relational tables?</li>
+          </ul>
+        </div>
+
+        <div style="display:flex; justify-content:space-between; padding: 2rem 0;">
+          <a href="chapter2.html" class="btn btn-outline">← Data Models</a>
+          <a href="chapter4.html" class="btn btn-outline">Next: Relational Model →</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="footer-inner">
+    <div class="footer-left">DBMS / SQL Practice Hub</div>
+    <div class="footer-links">
+      <a href="../index.html">Home</a>
+      <a href="chapter4.html">Chapter 4</a>
+      <a href="../playground/sql-playground.html">Playground</a>
+    </div>
+  </div>
+</footer>
+<script src="../js/script.js"></script>
+</body>
+</html>

@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SQL Cheat Sheet — DBMS Hub</title>
+  <link rel="stylesheet" href="../css/styles.css">
+</head>
+<body>
+
+<nav>
+  <div class="nav-inner">
+    <div class="nav-logo"><a href="../index.html" style="text-decoration:none;color:inherit;">DBMS<span>/</span>SQL</a></div>
+    <div class="nav-links">
+      <a href="../index.html">Home</a>
+      <a href="../theory/chapter1.html">Theory</a>
+      <a href="../practice/sql-practice.html">SQL Practice</a>
+      <a href="../labs/lab-exercises.html">Lab Exercises</a>
+      <a href="../playground/sql-playground.html">Playground</a>
+      <a href="cheat-sheet.html" class="active">Revision</a>
+    </div>
+    <button class="hamburger"><span></span><span></span><span></span></button>
+  </div>
+  <div class="mobile-menu">
+    <a href="../index.html">Home</a>
+    <a href="../theory/chapter1.html">Theory</a>
+    <a href="../practice/sql-practice.html">SQL Practice</a>
+    <a href="../labs/lab-exercises.html">Lab Exercises</a>
+    <a href="../playground/sql-playground.html">Playground</a>
+    <a href="cheat-sheet.html">Revision</a>
+  </div>
+</nav>
+
+<main>
+  <div class="container" style="padding: 3rem 0;">
+    <div class="page-header">
+      <div class="label">Quick Reference</div>
+      <h1>SQL &amp; DBMS Cheat Sheet</h1>
+      <p>Key concepts, syntax, and commands for exam preparation and quick reference.</p>
+    </div>
+
+    <!-- DBMS Concepts -->
+    <div style="margin-bottom:2.5rem;">
+      <div class="section-label">DBMS Fundamentals</div>
+      <div class="section-title">Key Concepts Summary</div>
+      <div class="cheat-grid">
+        <div class="cheat-card">
+          <div class="cheat-card-header">ACID Properties</div>
+          <div class="cheat-card-body">
+            <div class="cheat-row"><div class="cheat-key">Atomicity</div><div class="cheat-val">All or nothing — no partial transaction</div></div>
+            <div class="cheat-row"><div class="cheat-key">Consistency</div><div class="cheat-val">Valid state → valid state</div></div>
+            <div class="cheat-row"><div class="cheat-key">Isolation</div><div class="cheat-val">Concurrent TX appear serial</div></div>
+            <div class="cheat-row"><div class="cheat-key">Durability</div><div class="cheat-val">Committed data survives failure</div></div>
+          </div>
+        </div>
+
+        <div class="cheat-card">
+          <div class="cheat-card-header">Database Keys</div>
+          <div class="cheat-card-body">
+            <div class="cheat-row"><div class="cheat-key">Superkey</div><div class="cheat-val">Unique identifier (may have extra attrs)</div></div>
+            <div class="cheat-row"><div class="cheat-key">Candidate Key</div><div class="cheat-val">Minimal superkey</div></div>
+            <div class="cheat-row"><div class="cheat-key">Primary Key</div><div class="cheat-val">Chosen candidate key, NOT NULL</div></div>
+            <div class="cheat-row"><div class="cheat-key">Foreign Key</div><div class="cheat-val">References PK in another table</div></div>
+            <div class="cheat-row"><div class="cheat-key">Composite Key</div><div class="cheat-val">PK of 2+ attributes</div></div>
+          </div>
+        </div>
+
+        <div class="cheat-card">
+          <div class="cheat-card-header">ER Model Notation</div>
+          <div class="cheat-card-body">
+            <div class="cheat-row"><div class="cheat-key">Rectangle</div><div class="cheat-val">Entity type</div></div>
+            <div class="cheat-row"><div class="cheat-key">Double Rectangle</div><div class="cheat-val">Weak entity</div></div>
+            <div class="cheat-row"><div class="cheat-key">Diamond</div><div class="cheat-val">Relationship</div></div>
+            <div class="cheat-row"><div class="cheat-key">Oval</div><div class="cheat-val">Attribute</div></div>
+            <div class="cheat-row"><div class="cheat-key">Double Oval</div><div class="cheat-val">Multi-valued attribute</div></div>
+            <div class="cheat-row"><div class="cheat-key">Underline</div><div class="cheat-val">Key attribute</div></div>
+          </div>
+        </div>
+
+        <div class="cheat-card">
+          <div class="cheat-card-header">Normal Forms</div>
+          <div class="cheat-card-body">
+            <div class="cheat-row"><div class="cheat-key">1NF</div><div class="cheat-val">All values atomic, no repeating groups</div></div>
+            <div class="cheat-row"><div class="cheat-key">2NF</div><div class="cheat-val">1NF + no partial dependency on PK</div></div>
+            <div class="cheat-row"><div class="cheat-key">3NF</div><div class="cheat-val">2NF + no transitive dependency</div></div>
+            <div class="cheat-row"><div class="cheat-key">BCNF</div><div class="cheat-val">Every determinant is a superkey</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SQL Commands -->
+    <div style="margin-bottom:2.5rem;">
+      <div class="section-label">SQL Quick Reference</div>
+      <div class="section-title">DDL Commands</div>
+      <div class="cheat-grid">
+        <div class="cheat-card">
+          <div class="cheat-card-header">CREATE TABLE</div>
+          <div class="cheat-card-body">
+            <div class="code-block" style="margin:0;border-radius:0;">
+              <div class="code-header"><span class="code-lang">SQL</span><button class="copy-btn">Copy</button></div>
+              <pre><span class="kw">CREATE TABLE</span> T (
+  col1 <span class="tp">TYPE</span> <span class="kw">PRIMARY KEY</span>,
+  col2 <span class="tp">TYPE</span> <span class="kw">NOT NULL</span>,
+  col3 <span class="tp">TYPE</span> <span class="kw">DEFAULT</span> val,
+  col4 <span class="tp">TYPE</span> <span class="kw">UNIQUE</span>,
+  col5 <span class="tp">TYPE</span> <span class="kw">CHECK</span>(cond),
+  col6 <span class="tp">TYPE</span> <span class="kw">REFERENCES</span> T2(pk)
+);</pre>
+            </div>
+          </div>
+        </div>
+
+        <div class="cheat-card">
+          <div class="cheat-card-header">ALTER / DROP</div>
+          <div class="cheat-card-body">
+            <div class="code-block" style="margin:0;border-radius:0;">
+              <div class="code-header"><span class="code-lang">SQL</span><button class="copy-btn">Copy</button></div>
+              <pre><span class="kw">ALTER TABLE</span> T <span class="kw">ADD</span> (col <span class="tp">TYPE</span>);
+<span class="kw">ALTER TABLE</span> T <span class="kw">MODIFY</span> (col <span class="tp">TYPE</span>);
+<span class="kw">ALTER TABLE</span> T <span class="kw">DROP COLUMN</span> col;
+<span class="kw">ALTER TABLE</span> T <span class="kw">RENAME COLUMN</span> a <span class="kw">TO</span> b;
+<span class="kw">RENAME</span> T <span class="kw">TO</span> T2;
+<span class="kw">TRUNCATE TABLE</span> T;
+<span class="kw">DROP TABLE</span> T;</pre>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div style="margin-bottom:2.5rem;">
+      <div class="section-title">DML &amp; Queries</div>
+      <div class="cheat-grid">
+        <div class="cheat-card">
+          <div class="cheat-card-header">INSERT / UPDATE / DELETE</div>
+          <div class="cheat-card-body">
+            <div class="code-block" style="margin:0;border-radius:0;">
+              <div class="code-header"><span class="code-lang">SQL</span><button class="copy-btn">Copy</button></div>
+              <pre><span class="kw">INSERT INTO</span> T <span class="kw">VALUES</span> (v1,v2);
+<span class="kw">INSERT INTO</span> T (c1,c2) <span class="kw">VALUES</span> (v1,v2);
+
+<span class="kw">UPDATE</span> T <span class="kw">SET</span> col=val <span class="kw">WHERE</span> cond;
+
+<span class="kw">DELETE FROM</span> T <span class="kw">WHERE</span> cond;
+<span class="kw">DELETE FROM</span> T; <span class="cm">-- all rows</span></pre>
+            </div>
+          </div>
+        </div>
+
+        <div class="cheat-card">
+          <div class="cheat-card-header">SELECT Syntax</div>
+          <div class="cheat-card-body">
+            <div class="code-block" style="margin:0;border-radius:0;">
+              <div class="code-header"><span class="code-lang">SQL</span><button class="copy-btn">Copy</button></div>
+              <pre><span class="kw">SELECT</span> [<span class="kw">DISTINCT</span>] col [<span class="kw">AS</span> alias]
+<span class="kw">FROM</span> table [<span class="kw">JOIN</span> ... <span class="kw">ON</span> ...]
+<span class="kw">WHERE</span> condition
+<span class="kw">GROUP BY</span> col
+<span class="kw">HAVING</span> agg_condition
+<span class="kw">ORDER BY</span> col [<span class="kw">ASC</span>|<span class="kw">DESC</span>];</pre>
+            </div>
+          </div>
+        </div>
+
+        <div class="cheat-card">
+          <div class="cheat-card-header">WHERE Operators</div>
+          <div class="cheat-card-body">
+            <div class="cheat-row"><div class="cheat-key">=, !=, &lt;, &gt;</div><div class="cheat-val">Comparison</div></div>
+            <div class="cheat-row"><div class="cheat-key">BETWEEN a AND b</div><div class="cheat-val">Inclusive range</div></div>
+            <div class="cheat-row"><div class="cheat-key">LIKE 'A%'</div><div class="cheat-val">Pattern: % = any, _ = one char</div></div>
+            <div class="cheat-row"><div class="cheat-key">IN (v1, v2)</div><div class="cheat-val">Value in list</div></div>
+            <div class="cheat-row"><div class="cheat-key">IS NULL / IS NOT NULL</div><div class="cheat-val">Null check</div></div>
+            <div class="cheat-row"><div class="cheat-key">AND / OR / NOT</div><div class="cheat-val">Logical operators</div></div>
+          </div>
+        </div>
+
+        <div class="cheat-card">
+          <div class="cheat-card-header">Aggregate Functions</div>
+          <div class="cheat-card-body">
+            <div class="cheat-row"><div class="cheat-key">COUNT(*)</div><div class="cheat-val">Count all rows</div></div>
+            <div class="cheat-row"><div class="cheat-key">COUNT(col)</div><div class="cheat-val">Count non-null values</div></div>
+            <div class="cheat-row"><div class="cheat-key">SUM(col)</div><div class="cheat-val">Sum of values</div></div>
+            <div class="cheat-row"><div class="cheat-key">AVG(col)</div><div class="cheat-val">Average (ignores NULLs)</div></div>
+            <div class="cheat-row"><div class="cheat-key">MAX(col)</div><div class="cheat-val">Maximum value</div></div>
+            <div class="cheat-row"><div class="cheat-key">MIN(col)</div><div class="cheat-val">Minimum value</div></div>
+          </div>
+        </div>
+
+        <div class="cheat-card">
+          <div class="cheat-card-header">JOIN Types</div>
+          <div class="cheat-card-body">
+            <div class="cheat-row"><div class="cheat-key">INNER JOIN</div><div class="cheat-val">Matching rows in both tables</div></div>
+            <div class="cheat-row"><div class="cheat-key">LEFT JOIN</div><div class="cheat-val">All from left + matched from right</div></div>
+            <div class="cheat-row"><div class="cheat-key">RIGHT JOIN</div><div class="cheat-val">All from right + matched from left</div></div>
+            <div class="cheat-row"><div class="cheat-key">FULL JOIN</div><div class="cheat-val">All rows from both tables</div></div>
+            <div class="cheat-row"><div class="cheat-key">CROSS JOIN</div><div class="cheat-val">Cartesian product</div></div>
+            <div class="cheat-row"><div class="cheat-key">SELF JOIN</div><div class="cheat-val">Table joined to itself (alias)</div></div>
+          </div>
+        </div>
+
+        <div class="cheat-card">
+          <div class="cheat-card-header">Set Operations</div>
+          <div class="cheat-card-body">
+            <div class="cheat-row"><div class="cheat-key">UNION</div><div class="cheat-val">All rows from both, no duplicates</div></div>
+            <div class="cheat-row"><div class="cheat-key">UNION ALL</div><div class="cheat-val">All rows including duplicates</div></div>
+            <div class="cheat-row"><div class="cheat-key">INTERSECT</div><div class="cheat-val">Rows in both result sets</div></div>
+            <div class="cheat-row"><div class="cheat-key">MINUS</div><div class="cheat-val">Rows in first but not second (Oracle)</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Oracle Functions -->
+    <div style="margin-bottom:2.5rem;">
+      <div class="section-title">Oracle Built-in Functions</div>
+      <div class="cheat-grid">
+        <div class="cheat-card">
+          <div class="cheat-card-header">String Functions</div>
+          <div class="cheat-card-body">
+            <div class="cheat-row"><div class="cheat-key">LENGTH(s)</div><div class="cheat-val">Length of string</div></div>
+            <div class="cheat-row"><div class="cheat-key">UPPER(s)</div><div class="cheat-val">Uppercase</div></div>
+            <div class="cheat-row"><div class="cheat-key">LOWER(s)</div><div class="cheat-val">Lowercase</div></div>
+            <div class="cheat-row"><div class="cheat-key">SUBSTR(s,p,n)</div><div class="cheat-val">Substring from position p, n chars</div></div>
+            <div class="cheat-row"><div class="cheat-key">TRIM(s)</div><div class="cheat-val">Remove leading/trailing spaces</div></div>
+            <div class="cheat-row"><div class="cheat-key">NVL(col, val)</div><div class="cheat-val">Replace NULL with val</div></div>
+          </div>
+        </div>
+
+        <div class="cheat-card">
+          <div class="cheat-card-header">Date Functions</div>
+          <div class="cheat-card-body">
+            <div class="cheat-row"><div class="cheat-key">SYSDATE</div><div class="cheat-val">Current date &amp; time</div></div>
+            <div class="cheat-row"><div class="cheat-key">TO_CHAR(d, fmt)</div><div class="cheat-val">Date to string: 'DD-MON-YYYY'</div></div>
+            <div class="cheat-row"><div class="cheat-key">TO_DATE(s, fmt)</div><div class="cheat-val">String to date</div></div>
+            <div class="cheat-row"><div class="cheat-key">LAST_DAY(d)</div><div class="cheat-val">Last day of month</div></div>
+            <div class="cheat-row"><div class="cheat-key">MONTHS_BETWEEN(d1,d2)</div><div class="cheat-val">Months between two dates</div></div>
+            <div class="cheat-row"><div class="cheat-key">NEXT_DAY(d, 'DAY')</div><div class="cheat-val">Next occurrence of weekday</div></div>
+          </div>
+        </div>
+
+        <div class="cheat-card">
+          <div class="cheat-card-header">Numeric Functions</div>
+          <div class="cheat-card-body">
+            <div class="cheat-row"><div class="cheat-key">ROUND(n, d)</div><div class="cheat-val">Round to d decimal places</div></div>
+            <div class="cheat-row"><div class="cheat-key">TRUNC(n, d)</div><div class="cheat-val">Truncate to d decimal places</div></div>
+            <div class="cheat-row"><div class="cheat-key">ABS(n)</div><div class="cheat-val">Absolute value</div></div>
+            <div class="cheat-row"><div class="cheat-key">MOD(m, n)</div><div class="cheat-val">Remainder of m/n</div></div>
+            <div class="cheat-row"><div class="cheat-key">POWER(m, n)</div><div class="cheat-val">m raised to power n</div></div>
+          </div>
+        </div>
+
+        <div class="cheat-card">
+          <div class="cheat-card-header">TCL Commands</div>
+          <div class="cheat-card-body">
+            <div class="cheat-row"><div class="cheat-key">COMMIT</div><div class="cheat-val">Permanently save changes</div></div>
+            <div class="cheat-row"><div class="cheat-key">ROLLBACK</div><div class="cheat-val">Undo all changes since last COMMIT</div></div>
+            <div class="cheat-row"><div class="cheat-key">ROLLBACK TO sp</div><div class="cheat-val">Undo to named savepoint</div></div>
+            <div class="cheat-row"><div class="cheat-key">SAVEPOINT sp</div><div class="cheat-val">Create a rollback point</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Full SQL Cheat Sheet Block -->
+    <div style="margin-bottom:2.5rem;">
+      <div class="section-title">Complete SQL Reference Block</div>
+      <div class="code-block">
+        <div class="code-header"><span class="code-lang">SQL — Full Syntax Reference</span><button class="copy-btn">Copy</button></div>
+        <pre><span class="cm">/* ====================================================
+   DDL — Data Definition Language
+   ==================================================== */</span>
+<span class="kw">CREATE TABLE</span> T (col <span class="tp">TYPE</span> [<span class="kw">CONSTRAINT</span>...]);
+<span class="kw">ALTER TABLE</span> T <span class="kw">ADD|MODIFY|DROP COLUMN|RENAME COLUMN</span> col;
+<span class="kw">RENAME</span> old <span class="kw">TO</span> new;
+<span class="kw">TRUNCATE TABLE</span> T;
+<span class="kw">DROP TABLE</span> T;
+<span class="kw">CREATE VIEW</span> v <span class="kw">AS SELECT</span> ... <span class="kw">FROM</span> ...;
+
+<span class="cm">/* ====================================================
+   DML — Data Manipulation Language
+   ==================================================== */</span>
+<span class="kw">INSERT INTO</span> T [(cols)] <span class="kw">VALUES</span> (vals);
+<span class="kw">UPDATE</span> T <span class="kw">SET</span> col=val [<span class="kw">WHERE</span> cond];
+<span class="kw">DELETE FROM</span> T [<span class="kw">WHERE</span> cond];
+<span class="kw">SELECT</span> [<span class="kw">DISTINCT</span>] cols <span class="kw">FROM</span> T
+  [<span class="kw">WHERE</span> cond]
+  [<span class="kw">GROUP BY</span> col [<span class="kw">HAVING</span> cond]]
+  [<span class="kw">ORDER BY</span> col [<span class="kw">ASC</span>|<span class="kw">DESC</span>]];
+
+<span class="cm">/* ====================================================
+   TCL — Transaction Control Language
+   ==================================================== */</span>
+<span class="kw">SAVEPOINT</span> sp_name;
+<span class="kw">ROLLBACK</span> [<span class="kw">TO</span> sp_name];
+<span class="kw">COMMIT</span>;
+
+<span class="cm">/* ====================================================
+   JOINS
+   ==================================================== */</span>
+<span class="kw">FROM</span> A <span class="kw">INNER JOIN</span> B  <span class="kw">ON</span> A.key = B.key
+<span class="kw">FROM</span> A <span class="kw">LEFT  JOIN</span> B  <span class="kw">ON</span> A.key = B.key
+<span class="kw">FROM</span> A <span class="kw">RIGHT JOIN</span> B  <span class="kw">ON</span> A.key = B.key
+<span class="kw">FROM</span> A <span class="kw">FULL  JOIN</span> B  <span class="kw">ON</span> A.key = B.key
+<span class="kw">FROM</span> A <span class="kw">CROSS JOIN</span> B
+
+<span class="cm">/* ====================================================
+   SUBQUERY KEYWORDS
+   ==================================================== */</span>
+<span class="kw">WHERE</span> col <span class="kw">IN</span>      (<span class="kw">SELECT</span> ...);  <span class="cm">-- membership</span>
+<span class="kw">WHERE</span> col <span class="kw">NOT IN</span>  (<span class="kw">SELECT</span> ...);  <span class="cm">-- not in set</span>
+<span class="kw">WHERE</span> col > <span class="kw">SOME</span>  (<span class="kw">SELECT</span> ...);  <span class="cm">-- > at least one</span>
+<span class="kw">WHERE</span> col > <span class="kw">ALL</span>   (<span class="kw">SELECT</span> ...);  <span class="cm">-- > every value</span>
+<span class="kw">WHERE EXISTS</span>      (<span class="kw">SELECT</span> ...);  <span class="cm">-- non-empty</span>
+<span class="kw">WHERE NOT EXISTS</span>  (<span class="kw">SELECT</span> ...);  <span class="cm">-- empty</span>
+
+<span class="cm">/* ====================================================
+   WITH CLAUSE (CTE)
+   ==================================================== */</span>
+<span class="kw">WITH</span> cte_name <span class="kw">AS</span> (
+  <span class="kw">SELECT</span> ...
+)
+<span class="kw">SELECT</span> ... <span class="kw">FROM</span> cte_name;</pre>
+      </div>
+    </div>
+
+    <!-- Quick Revision Questions -->
+    <div>
+      <div class="section-title">Most Likely Exam Questions</div>
+      <ul class="questions-list">
+        <li>Define DBMS. Differentiate between DBMS and file processing system.</li>
+        <li>Explain the three-level ANSI/SPARC architecture of a DBMS.</li>
+        <li>What is data independence? Explain physical and logical data independence.</li>
+        <li>Explain the ER model. List and explain all ER diagram symbols.</li>
+        <li>What are the types of attributes in the ER model? Explain with examples.</li>
+        <li>Differentiate between strong entity and weak entity with examples.</li>
+        <li>Explain cardinality ratios 1:1, 1:N, M:N with examples and how to convert each to tables.</li>
+        <li>Define: superkey, candidate key, primary key, foreign key. Give examples.</li>
+        <li>What are integrity constraints? Explain entity integrity and referential integrity.</li>
+        <li>Explain relational algebra operations: selection, projection, join, union, intersection, difference.</li>
+        <li>Explain 1NF, 2NF, 3NF and BCNF with examples.</li>
+        <li>Write SQL to create a table with all types of constraints (PK, FK, NOT NULL, UNIQUE, CHECK, DEFAULT).</li>
+        <li>What is the difference between DELETE, TRUNCATE, and DROP?</li>
+        <li>Explain GROUP BY and HAVING with examples. How does HAVING differ from WHERE?</li>
+        <li>Explain all types of JOINs in SQL with examples.</li>
+        <li>What is a view? How to create and use a view in SQL?</li>
+        <li>Explain COMMIT, ROLLBACK, and SAVEPOINT with examples.</li>
+        <li>What is a WITH clause (CTE)? Write an example query using WITH.</li>
+        <li>Write a query to find the department with the highest average salary using GROUP BY and HAVING.</li>
+        <li>Explain the set operations UNION, INTERSECT, and MINUS in SQL.</li>
+      </ul>
+    </div>
+
+  </div>
+</main>
+
+<footer>
+  <div class="footer-inner">
+    <div class="footer-left">DBMS / SQL Practice Hub</div>
+    <div class="footer-links">
+      <a href="../index.html">Home</a>
+      <a href="../labs/lab-exercises.html">Labs</a>
+      <a href="../playground/sql-playground.html">Playground</a>
+    </div>
+  </div>
+</footer>
+<script src="../js/script.js"></script>
+</body>
+</html>

@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chapter 1 — Introduction to DBMS</title>
+  <link rel="stylesheet" href="../css/styles.css">
+</head>
+<body>
+
+<nav>
+  <div class="nav-inner">
+    <div class="nav-logo"><a href="../index.html" style="text-decoration:none;color:inherit;">DBMS<span>/</span>SQL</a></div>
+    <div class="nav-links">
+      <a href="../index.html">Home</a>
+      <a href="chapter1.html" class="active">Theory</a>
+      <a href="../practice/sql-practice.html">SQL Practice</a>
+      <a href="../labs/lab-exercises.html">Lab Exercises</a>
+      <a href="../playground/sql-playground.html">Playground</a>
+      <a href="../revision/cheat-sheet.html">Revision</a>
+    </div>
+    <button class="hamburger"><span></span><span></span><span></span></button>
+  </div>
+  <div class="mobile-menu">
+    <a href="../index.html">Home</a>
+    <a href="chapter1.html">Theory</a>
+    <a href="../practice/sql-practice.html">SQL Practice</a>
+    <a href="../labs/lab-exercises.html">Lab Exercises</a>
+    <a href="../playground/sql-playground.html">Playground</a>
+    <a href="../revision/cheat-sheet.html">Revision</a>
+  </div>
+</nav>
+
+<main>
+  <div class="container">
+    <div class="two-col" style="padding: 3rem 0;">
+
+      <!-- Sidebar -->
+      <aside class="sidebar">
+        <div class="sidebar-nav">
+          <div class="sidebar-nav-title">Chapters</div>
+          <a href="chapter1.html" class="active">01 · Introduction</a>
+          <a href="chapter2.html">02 · Data Models</a>
+          <a href="chapter3.html">03 · ER Model</a>
+          <a href="chapter4.html">04 · Relational Model</a>
+          <a href="chapter5.html">05 · SQL Intro</a>
+        </div>
+        <div class="sidebar-nav" style="margin-top:1rem;">
+          <div class="sidebar-nav-title">On This Page</div>
+          <a href="#overview">Overview</a>
+          <a href="#purpose">Purpose of DBMS</a>
+          <a href="#characteristics">Characteristics</a>
+          <a href="#architecture">Architecture</a>
+          <a href="#users">Users & Roles</a>
+          <a href="#summary">Summary</a>
+          <a href="#questions">Revision Q&A</a>
+        </div>
+      </aside>
+
+      <!-- Main Content -->
+      <div>
+        <div class="page-header">
+          <div class="label">Chapter 01</div>
+          <h1>Introduction to DBMS</h1>
+          <p>Understanding what a database management system is, why we need it, and how it's structured.</p>
+        </div>
+
+        <div class="content-section" id="overview">
+          <h2>Chapter Overview</h2>
+          <p>A <strong>Database Management System (DBMS)</strong> is software that enables users to create, maintain, and interact with a database. It acts as an interface between the user and the database, ensuring data is stored consistently, securely, and efficiently.</p>
+          <p>Before DBMS, organisations relied on <strong>file processing systems</strong>, which led to problems like data redundancy, inconsistency, and difficulty in accessing data. A DBMS solves these problems by centralising data management.</p>
+          <div class="info-box">
+            <div class="info-title">Key Definition</div>
+            <p>A <strong>Database</strong> is a collection of interrelated data organised to serve multiple applications efficiently, minimising redundancy.</p>
+          </div>
+        </div>
+
+        <div class="content-section" id="purpose">
+          <h2>Purpose of Database Systems</h2>
+          <h3>Problems with File Processing Systems</h3>
+          <ul>
+            <li><strong>Data redundancy &amp; inconsistency</strong> — same data stored in multiple formats in different files</li>
+            <li><strong>Difficulty in accessing data</strong> — new programs needed for each new requirement</li>
+            <li><strong>Data isolation</strong> — scattered in multiple files and formats</li>
+            <li><strong>Integrity problems</strong> — constraints hard to enforce across files</li>
+            <li><strong>Atomicity problems</strong> — partial failures leave database inconsistent</li>
+            <li><strong>Concurrent-access anomalies</strong> — multiple users cause conflicts</li>
+            <li><strong>Security problems</strong> — difficult to grant selective access</li>
+          </ul>
+          <h3>Advantages of DBMS</h3>
+          <ul>
+            <li>Controlled data redundancy</li>
+            <li>Data consistency and integrity</li>
+            <li>Data sharing among multiple users</li>
+            <li>Improved data security</li>
+            <li>Backup and recovery facilities</li>
+            <li>Enforcing standards and constraints</li>
+            <li>Data independence (physical &amp; logical)</li>
+          </ul>
+        </div>
+
+        <div class="content-section" id="characteristics">
+          <h2>Characteristics of DBMS</h2>
+          <div class="def-list">
+            <div class="def-item">
+              <div class="def-term">Self-describing</div>
+              <div class="def-desc">The DBMS contains a complete description of the database structure (metadata) in the system catalog.</div>
+            </div>
+            <div class="def-item">
+              <div class="def-term">Insulation</div>
+              <div class="def-desc">Programs and data are separated (data abstraction); changing storage structures doesn't affect programs.</div>
+            </div>
+            <div class="def-item">
+              <div class="def-term">Multiple Views</div>
+              <div class="def-desc">Each user can see a customised view of the database hiding details they don't need.</div>
+            </div>
+            <div class="def-item">
+              <div class="def-term">Sharing</div>
+              <div class="def-desc">Concurrency control allows multiple users to access the same database simultaneously without conflict.</div>
+            </div>
+            <div class="def-item">
+              <div class="def-term">Multiuser TX Control</div>
+              <div class="def-desc">OLTP support ensures correct execution of concurrent transactions.</div>
+            </div>
+          </div>
+
+          <h3>Data Independence</h3>
+          <p>One of the most important features of DBMS is <strong>data independence</strong> — the ability to modify the schema at one level without affecting the schema at the next higher level:</p>
+          <ul>
+            <li><strong>Physical data independence</strong> — capacity to modify the physical schema without changing the conceptual schema</li>
+            <li><strong>Logical data independence</strong> — capacity to modify the conceptual schema without changing external schemas or application programs</li>
+          </ul>
+        </div>
+
+        <div class="content-section" id="architecture">
+          <h2>Three-Level ANSI/SPARC Architecture</h2>
+          <p>The ANSI/SPARC architecture separates a database into three levels to provide data abstraction:</p>
+          <div class="def-list">
+            <div class="def-item">
+              <div class="def-term">External Level</div>
+              <div class="def-desc">The user's view. Different users see different subsets of data (called subschemas or views). Provides data independence for application programs.</div>
+            </div>
+            <div class="def-item">
+              <div class="def-term">Conceptual Level</div>
+              <div class="def-desc">The community view. Describes what data is stored and their relationships — the entire structure without physical storage details.</div>
+            </div>
+            <div class="def-item">
+              <div class="def-term">Internal Level</div>
+              <div class="def-desc">The physical storage view. Describes how data is physically stored — file structures, indexes, access paths.</div>
+            </div>
+          </div>
+
+          <h3>Components of a DBMS</h3>
+          <ul>
+            <li><strong>DDL (Data Definition Language)</strong> — defines database structure and schema</li>
+            <li><strong>DML (Data Manipulation Language)</strong> — insert, update, delete and retrieve data</li>
+            <li><strong>DCL (Data Control Language)</strong> — control access and permissions</li>
+            <li><strong>TCL (Transaction Control Language)</strong> — COMMIT, ROLLBACK, SAVEPOINT</li>
+            <li><strong>Query Processor</strong> — interprets and optimises queries</li>
+            <li><strong>Storage Manager</strong> — manages physical storage and buffering</li>
+            <li><strong>Transaction Manager</strong> — ensures ACID properties</li>
+          </ul>
+        </div>
+
+        <div class="content-section" id="users">
+          <h2>Database Users and Roles</h2>
+          <div class="def-list">
+            <div class="def-item">
+              <div class="def-term">Database Administrator (DBA)</div>
+              <div class="def-desc">Manages the DBMS environment — schema creation, access grants, performance tuning, backup and recovery.</div>
+            </div>
+            <div class="def-item">
+              <div class="def-term">Database Designer</div>
+              <div class="def-desc">Identifies data to store, designs schema — entity types, attributes, relationships, constraints.</div>
+            </div>
+            <div class="def-item">
+              <div class="def-term">End Users</div>
+              <div class="def-desc">Query and update the database — may be casual, naive, or sophisticated users.</div>
+            </div>
+            <div class="def-item">
+              <div class="def-term">Application Programmers</div>
+              <div class="def-desc">Write programs using DML embedded in host languages (Java, C++, Python).</div>
+            </div>
+            <div class="def-item">
+              <div class="def-term">System Analysts</div>
+              <div class="def-desc">Determine requirements of end users — bridge between users and developers.</div>
+            </div>
+          </div>
+
+          <h3>ACID Properties of Transactions</h3>
+          <p>Every database transaction must satisfy the ACID properties:</p>
+          <div class="def-list">
+            <div class="def-item"><div class="def-term">Atomicity</div><div class="def-desc">All operations in a transaction either succeed completely or fail completely — no partial completion.</div></div>
+            <div class="def-item"><div class="def-term">Consistency</div><div class="def-desc">A transaction brings the database from one valid state to another, preserving all defined constraints.</div></div>
+            <div class="def-item"><div class="def-term">Isolation</div><div class="def-desc">Concurrent transactions execute as if serially — intermediate states are invisible to other transactions.</div></div>
+            <div class="def-item"><div class="def-term">Durability</div><div class="def-desc">Once a transaction is committed, its effects persist even in the case of system failure.</div></div>
+          </div>
+        </div>
+
+        <div class="content-section" id="summary">
+          <h2>Chapter Summary</h2>
+          <ul>
+            <li>A DBMS is software for creating and managing databases, solving file-system limitations</li>
+            <li>Key advantages include reduced redundancy, improved security, data sharing, and backup/recovery</li>
+            <li>The three-level ANSI/SPARC architecture (external, conceptual, internal) provides data abstraction</li>
+            <li>Data independence (physical and logical) allows schema changes without application rewrites</li>
+            <li>ACID properties guarantee reliable transaction processing</li>
+            <li>DBA manages the system; designers define the schema; end users and programmers use it</li>
+          </ul>
+        </div>
+
+        <div class="content-section" id="questions">
+          <h2>Revision Questions</h2>
+          <ul class="questions-list">
+            <li>What is a DBMS? How does it differ from a file processing system?</li>
+            <li>List five problems associated with file-based data management systems.</li>
+            <li>Explain the three levels of the ANSI/SPARC architecture with examples.</li>
+            <li>What is the difference between physical and logical data independence?</li>
+            <li>Explain the ACID properties of transactions with examples.</li>
+            <li>What are the main functions of a Database Administrator (DBA)?</li>
+            <li>Differentiate between DDL, DML, DCL and TCL with examples.</li>
+            <li>What do you mean by a data model? Why is it important?</li>
+          </ul>
+        </div>
+
+        <!-- Chapter Navigation -->
+        <div style="display:flex; justify-content:flex-end; padding: 2rem 0;">
+          <a href="chapter2.html" class="btn btn-outline">Next: Data Models →</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="footer-inner">
+    <div class="footer-left">DBMS / SQL Practice Hub</div>
+    <div class="footer-links">
+      <a href="../index.html">Home</a>
+      <a href="chapter2.html">Chapter 2</a>
+      <a href="../playground/sql-playground.html">Playground</a>
+    </div>
+  </div>
+</footer>
+
+<script src="../js/script.js"></script>
+</body>
+</html>

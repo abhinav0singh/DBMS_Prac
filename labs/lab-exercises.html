@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lab Exercises — DBMS Hub</title>
+  <link rel="stylesheet" href="../css/styles.css">
+</head>
+<body>
+
+<nav>
+  <div class="nav-inner">
+    <div class="nav-logo"><a href="../index.html" style="text-decoration:none;color:inherit;">DBMS<span>/</span>SQL</a></div>
+    <div class="nav-links">
+      <a href="../index.html">Home</a>
+      <a href="../theory/chapter1.html">Theory</a>
+      <a href="../practice/sql-practice.html">SQL Practice</a>
+      <a href="lab-exercises.html" class="active">Lab Exercises</a>
+      <a href="../playground/sql-playground.html">Playground</a>
+      <a href="../revision/cheat-sheet.html">Revision</a>
+    </div>
+    <button class="hamburger"><span></span><span></span><span></span></button>
+  </div>
+  <div class="mobile-menu">
+    <a href="../index.html">Home</a>
+    <a href="../theory/chapter1.html">Theory</a>
+    <a href="../practice/sql-practice.html">SQL Practice</a>
+    <a href="lab-exercises.html">Lab Exercises</a>
+    <a href="../playground/sql-playground.html">Playground</a>
+    <a href="../revision/cheat-sheet.html">Revision</a>
+  </div>
+</nav>
+
+<main>
+  <div class="container">
+    <div class="two-col" style="padding: 3rem 0;">
+      <aside class="sidebar">
+        <div class="sidebar-nav">
+          <div class="sidebar-nav-title">Lab Sessions</div>
+          <a href="#lab1">Lab 1 · DDL / DML Intro</a>
+          <a href="#lab2">Lab 2 · Constraints</a>
+          <a href="#lab3">Lab 3 · Intermediate SQL</a>
+          <a href="#lab4">Lab 4 · Complex Queries</a>
+          <a href="#lab5">Lab 5 · ER Model &amp; SQL</a>
+        </div>
+        <div style="margin-top:1.5rem;">
+          <a href="../playground/sql-playground.html" class="btn btn-primary" style="display:block;text-align:center;">Try in Playground →</a>
+        </div>
+      </aside>
+
+      <div>
+        <div class="page-header">
+          <div class="label">IT 2254 — Database Systems Lab</div>
+          <h1>Lab Exercises</h1>
+          <p>All lab exercises from the official lab manual. Each lab includes objectives, schemas, sample queries, and exercise tasks.</p>
+        </div>
+
+        <!-- ---- LAB 1 ---- -->
+        <div class="lab-card" id="lab1">
+          <div class="lab-card-header">
+            <div>
+              <div class="lab-num">Lab No. 01</div>
+              <div class="lab-title">Introduction to SQL — DDL &amp; DML Commands</div>
+              <div class="lab-objective">Understand and use DDL and DML commands on a student database.</div>
+            </div>
+          </div>
+          <div class="lab-body">
+            <h3 style="font-size:0.9rem;font-weight:600;margin-bottom:0.75rem;">Schema</h3>
+            <div class="schema-box">STUDENT (reg_no, stu_name, stu_age, stu_dob, subject1_marks, subject2_marks, subject3_marks)</div>
+
+            <h3 style="font-size:0.9rem;font-weight:600;margin:1rem 0 0.5rem;">Creating the Table</h3>
+            <div class="code-block">
+              <div class="code-header"><span class="code-lang">SQL — Oracle</span><button class="copy-btn">Copy</button></div>
+              <pre><span class="kw">CREATE TABLE</span> STUDENT (
+  reg_no          <span class="tp">NUMBER</span>(5),
+  stu_name        <span class="tp">VARCHAR2</span>(20),
+  stu_age         <span class="tp">NUMBER</span>(5),
+  stu_dob         <span class="tp">DATE</span>,
+  subject1_marks  <span class="tp">NUMBER</span>(4,2),
+  subject2_marks  <span class="tp">NUMBER</span>(4,2),
+  subject3_marks  <span class="tp">NUMBER</span>(4,1)
+);
+
+<span class="cm">-- Insert a record</span>
+<span class="kw">INSERT INTO</span> STUDENT <span class="kw">VALUES</span>
+  (101, <span class="str">'AAA'</span>, 16, <span class="str">'03-JUL-88'</span>, 80, 90, 98);</pre>
+            </div>
+
+            <h3 style="font-size:0.9rem;font-weight:600;margin:1rem 0 0.5rem;">Lab Exercises</h3>
+            <ol class="exercise-list">
+              <li>Create a table EMPLOYEE with columns: emp_no, emp_name, emp_address.</li>
+              <li>Insert five employees' information into the table.</li>
+              <li>Display names of all employees.</li>
+              <li>Display all employees from 'MANIPAL'.</li>
+              <li>Add a column named SALARY to the employee table.</li>
+              <li>Assign salary values for all employees using UPDATE.</li>
+              <li>View the structure of the employee table using DESCRIBE.</li>
+              <li>Delete all employees from 'MANGALORE'.</li>
+              <li>Rename the table EMPLOYEE to EMPLOYEE1.</li>
+              <li>Drop the table EMPLOYEE1.</li>
+            </ol>
+
+            <h3 style="font-size:0.9rem;font-weight:600;margin:1rem 0 0.5rem;">Sample Solution (Select Examples)</h3>
+            <div class="code-block">
+              <div class="code-header"><span class="code-lang">SQL</span><button class="copy-btn">Copy</button></div>
+              <pre><span class="cm">-- 3. Display all employee names</span>
+<span class="kw">SELECT</span> emp_name <span class="kw">FROM</span> EMPLOYEE;
+
+<span class="cm">-- 4. Employees from MANIPAL</span>
+<span class="kw">SELECT</span> * <span class="kw">FROM</span> EMPLOYEE <span class="kw">WHERE</span> emp_address = <span class="str">'MANIPAL'</span>;
+
+<span class="cm">-- 5. Add salary column</span>
+<span class="kw">ALTER TABLE</span> EMPLOYEE <span class="kw">ADD</span> (SALARY <span class="tp">NUMBER</span>(10,2));
+
+<span class="cm">-- 6. Assign salary</span>
+<span class="kw">UPDATE</span> EMPLOYEE <span class="kw">SET</span> SALARY = 25000 <span class="kw">WHERE</span> emp_no = 1;
+
+<span class="cm">-- 9. Rename table</span>
+<span class="kw">RENAME</span> EMPLOYEE <span class="kw">TO</span> EMPLOYEE1;
+
+<span class="cm">-- 10. Drop table</span>
+<span class="kw">DROP TABLE</span> EMPLOYEE1;</pre>
+            </div>
+          </div>
+        </div>
+
+        <!-- ---- LAB 2 ---- -->
+        <div class="lab-card" id="lab2">
+          <div class="lab-card-header">
+            <div>
+              <div class="lab-num">Lab No. 02</div>
+              <div class="lab-title">Integrity Constraints in SQL</div>
+              <div class="lab-objective">Understand and implement all SQL integrity constraints including PRIMARY KEY, FOREIGN KEY, NOT NULL, UNIQUE, CHECK, and DEFAULT.</div>
+            </div>
+          </div>
+          <div class="lab-body">
+            <h3 style="font-size:0.9rem;font-weight:600;margin-bottom:0.75rem;">Schema</h3>
+            <div class="schema-box">Employee (<span class="underline">EmpNo</span>, EmpName, Gender, Salary, Address, DNo)
+Department (<span class="underline">DeptNo</span>, DeptName, Location)</div>
+
+            <h3 style="font-size:0.9rem;font-weight:600;margin:1rem 0 0.5rem;">Creating Tables with Constraints</h3>
+            <div class="code-block">
+              <div class="code-header"><span class="code-lang">SQL — Oracle</span><button class="copy-btn">Copy</button></div>
+              <pre><span class="kw">CREATE TABLE</span> DEPARTMENT (
+  DeptNo   <span class="tp">NUMBER</span>(3)     <span class="kw">PRIMARY KEY</span>,
+  DeptName <span class="tp">VARCHAR2</span>(50) <span class="kw">NOT NULL UNIQUE</span>,
+  Location <span class="tp">VARCHAR2</span>(50)
+);
+
+<span class="kw">CREATE TABLE</span> EMPLOYEE (
+  EmpNo   <span class="tp">NUMBER</span>(5)
+    <span class="kw">CONSTRAINT</span> emp_pk <span class="kw">PRIMARY KEY</span>,
+  EmpName <span class="tp">VARCHAR2</span>(50) <span class="kw">NOT NULL</span>,
+  Gender  <span class="tp">CHAR</span>(1)      <span class="kw">NOT NULL</span>
+    <span class="kw">CONSTRAINT</span> chk_gender <span class="kw">CHECK</span> (Gender <span class="kw">IN</span> (<span class="str">'M'</span>, <span class="str">'F'</span>)),
+  Salary  <span class="tp">NUMBER</span>(10,2) <span class="kw">NOT NULL CONSTRAINT</span> chk_sal
+    <span class="kw">CHECK</span> (Salary &gt; 0),
+  Address <span class="tp">VARCHAR2</span>(100) <span class="kw">NOT NULL</span>,
+  DNo     <span class="tp">NUMBER</span>(3)
+    <span class="kw">CONSTRAINT</span> fk_dept <span class="kw">REFERENCES</span> DEPARTMENT(DeptNo)
+    <span class="kw">ON DELETE CASCADE</span>
+);</pre>
+            </div>
+
+            <h3 style="font-size:0.9rem;font-weight:600;margin:1rem 0 0.5rem;">Lab Exercises</h3>
+            <ol class="exercise-list">
+              <li>Create the EMPLOYEE table as above with all constraints.</li>
+              <li>Create the DEPARTMENT table with DeptNo as PK and DeptName as unique (candidate key).</li>
+              <li>Add a foreign key from Employee.DNo referencing Department.DeptNo.</li>
+              <li>Insert records that satisfy all constraints.</li>
+              <li>Try inserting records that violate each constraint — observe the error messages.</li>
+              <li>Try deleting a Department that has Employees — observe the error. Then alter to CASCADE and retry.</li>
+              <li>Create a named DEFAULT constraint to set salary to 10000.</li>
+            </ol>
+
+            <h3 style="font-size:0.9rem;font-weight:600;margin:1rem 0 0.5rem;">Viewing &amp; Modifying Constraints</h3>
+            <div class="code-block">
+              <div class="code-header"><span class="code-lang">SQL</span><button class="copy-btn">Copy</button></div>
+              <pre><span class="cm">-- List constraints</span>
+<span class="kw">SELECT</span> * <span class="kw">FROM</span> USER_CONS_COLUMNS
+<span class="kw">WHERE</span> TABLE_NAME = <span class="str">'EMPLOYEE'</span>;
+
+<span class="cm">-- Disable a constraint</span>
+<span class="kw">ALTER TABLE</span> EMPLOYEE <span class="kw">DISABLE CONSTRAINT</span> chk_gender;
+
+<span class="cm">-- Drop a constraint</span>
+<span class="kw">ALTER TABLE</span> EMPLOYEE <span class="kw">DROP CONSTRAINT</span> chk_gender;
+
+<span class="cm">-- Modify FK to CASCADE</span>
+<span class="kw">ALTER TABLE</span> EMPLOYEE <span class="kw">DROP CONSTRAINT</span> fk_dept;
+<span class="kw">ALTER TABLE</span> EMPLOYEE <span class="kw">ADD CONSTRAINT</span> fk_dept
+  <span class="kw">FOREIGN KEY</span> (DNo) <span class="kw">REFERENCES</span> DEPARTMENT(DeptNo)
+  <span class="kw">ON DELETE CASCADE</span>;</pre>
+            </div>
+          </div>
+        </div>
+
+        <!-- ---- LAB 3 ---- -->
+        <div class="lab-card" id="lab3">
+          <div class="lab-card-header">
+            <div>
+              <div class="lab-num">Lab No. 03</div>
+              <div class="lab-title">Intermediate SQL — Set Operations, Subqueries, Views</div>
+              <div class="lab-objective">Use UNION, INTERSECT, MINUS; write nested subqueries; create and use Views.</div>
+            </div>
+          </div>
+          <div class="lab-body">
+            <h3 style="font-size:0.9rem;font-weight:600;margin-bottom:0.75rem;">University Database Schema</h3>
+            <div class="schema-box">Department (<span class="underline">dept_name</span>, building, budget)
+Student (<span class="underline">ID</span>, name, dept_name, tot_cred)
+Instructor (<span class="underline">ID</span>, name, dept_name, salary)
+Course (<span class="underline">course_id</span>, title, dept_name, credits)
+Takes (<span class="underline">student_ID</span>, <span class="underline">course_id</span>, <span class="underline">sec_id</span>, <span class="underline">semester</span>, <span class="underline">year</span>, grade)
+Section (<span class="underline">course_id</span>, <span class="underline">sec_id</span>, <span class="underline">semester</span>, <span class="underline">year</span>, building, room, time_slot_id)
+Teaches (<span class="underline">instructor_ID</span>, <span class="underline">course_id</span>, <span class="underline">sec_id</span>, <span class="underline">semester</span>, <span class="underline">year</span>)</div>
+
+            <h3 style="font-size:0.9rem;font-weight:600;margin:1rem 0 0.5rem;">Set Operations</h3>
+            <div class="code-block">
+              <div class="code-header"><span class="code-lang">SQL — Set Operations</span><button class="copy-btn">Copy</button></div>
+              <pre><span class="cm">-- 1. UNION: Courses in Fall 2009 OR Spring 2010</span>
+<span class="kw">SELECT</span> course_id <span class="kw">FROM</span> Section <span class="kw">WHERE</span> semester=<span class="str">'Fall'</span>   <span class="kw">AND</span> year=2009
+<span class="kw">UNION</span>
+<span class="kw">SELECT</span> course_id <span class="kw">FROM</span> Section <span class="kw">WHERE</span> semester=<span class="str">'Spring'</span> <span class="kw">AND</span> year=2010;
+
+<span class="cm">-- 2. INTERSECT: Courses in BOTH semesters</span>
+<span class="kw">SELECT</span> course_id <span class="kw">FROM</span> Section <span class="kw">WHERE</span> semester=<span class="str">'Fall'</span>   <span class="kw">AND</span> year=2009
+<span class="kw">INTERSECT</span>
+<span class="kw">SELECT</span> course_id <span class="kw">FROM</span> Section <span class="kw">WHERE</span> semester=<span class="str">'Spring'</span> <span class="kw">AND</span> year=2010;
+
+<span class="cm">-- 3. MINUS: Courses in Fall 2009 but NOT Spring 2010</span>
+<span class="kw">SELECT</span> course_id <span class="kw">FROM</span> Section <span class="kw">WHERE</span> semester=<span class="str">'Fall'</span>   <span class="kw">AND</span> year=2009
+<span class="kw">MINUS</span>
+<span class="kw">SELECT</span> course_id <span class="kw">FROM</span> Section <span class="kw">WHERE</span> semester=<span class="str">'Spring'</span> <span class="kw">AND</span> year=2010;</pre>
+            </div>
+
+            <h3 style="font-size:0.9rem;font-weight:600;margin:1rem 0 0.5rem;">Nested Subqueries</h3>
+            <div class="code-block">
+              <div class="code-header"><span class="code-lang">SQL — Subqueries</span><button class="copy-btn">Copy</button></div>
+              <pre><span class="cm">-- Instructors with salary > some instructor in Biology</span>
+<span class="kw">SELECT DISTINCT</span> name <span class="kw">FROM</span> Instructor
+<span class="kw">WHERE</span> salary > <span class="kw">SOME</span> (
+  <span class="kw">SELECT</span> salary <span class="kw">FROM</span> Instructor <span class="kw">WHERE</span> dept_name = <span class="str">'Biology'</span>
+);
+
+<span class="cm">-- Instructors with salary > ALL instructors in Biology</span>
+<span class="kw">SELECT</span> name <span class="kw">FROM</span> Instructor
+<span class="kw">WHERE</span> salary > <span class="kw">ALL</span> (
+  <span class="kw">SELECT</span> salary <span class="kw">FROM</span> Instructor <span class="kw">WHERE</span> dept_name = <span class="str">'Biology'</span>
+);
+
+<span class="cm">-- Departments with highest average salary</span>
+<span class="kw">SELECT</span> dept_name <span class="kw">FROM</span> Instructor
+<span class="kw">GROUP BY</span> dept_name
+<span class="kw">HAVING</span> <span class="fn">AVG</span>(salary) >= <span class="kw">ALL</span> (
+  <span class="kw">SELECT</span> <span class="fn">AVG</span>(salary) <span class="kw">FROM</span> Instructor <span class="kw">GROUP BY</span> dept_name
+);</pre>
+            </div>
+
+            <h3 style="font-size:0.9rem;font-weight:600;margin:1rem 0 0.5rem;">Views</h3>
+            <div class="code-block">
+              <div class="code-header"><span class="code-lang">SQL — Views</span><button class="copy-btn">Copy</button></div>
+              <pre><span class="cm">-- Create a view</span>
+<span class="kw">CREATE VIEW</span> all_courses <span class="kw">AS</span>
+  <span class="kw">SELECT</span> course_id, building, room_number
+  <span class="kw">FROM</span> Section
+  <span class="kw">WHERE</span> dept_name = <span class="str">'Physics'</span>
+    <span class="kw">AND</span> semester = <span class="str">'Fall'</span> <span class="kw">AND</span> year = 2009;
+
+<span class="cm">-- Use the view</span>
+<span class="kw">SELECT</span> * <span class="kw">FROM</span> all_courses;
+
+<span class="cm">-- View: department total salary</span>
+<span class="kw">CREATE VIEW</span> dept_total_salary <span class="kw">AS</span>
+  <span class="kw">SELECT</span> dept_name, <span class="fn">SUM</span>(salary) <span class="kw">AS</span> total_salary
+  <span class="kw">FROM</span> Instructor
+  <span class="kw">GROUP BY</span> dept_name;</pre>
+            </div>
+          </div>
+        </div>
+
+        <!-- ---- LAB 4 ---- -->
+        <div class="lab-card" id="lab4">
+          <div class="lab-card-header">
+            <div>
+              <div class="lab-num">Lab No. 04</div>
+              <div class="lab-title">Complex Queries — GROUP BY, ORDER BY, WITH, COMMIT/ROLLBACK</div>
+              <div class="lab-objective">Use GROUP BY, HAVING, ORDER BY, WITH clause, derived relations, COMMIT and ROLLBACK.</div>
+            </div>
+          </div>
+          <div class="lab-body">
+            <h3 style="font-size:0.9rem;font-weight:600;margin:0 0 0.75rem;">GROUP BY &amp; ORDER BY</h3>
+            <div class="code-block">
+              <div class="code-header"><span class="code-lang">SQL</span><button class="copy-btn">Copy</button></div>
+              <pre><span class="cm">-- 1. Students per course</span>
+<span class="kw">SELECT</span> course_id, <span class="fn">COUNT</span>(*) <span class="kw">AS</span> num_students
+<span class="kw">FROM</span> Takes
+<span class="kw">GROUP BY</span> course_id;
+
+<span class="cm">-- 4. Avg salary per dept where avg > 42000</span>
+<span class="kw">SELECT</span> dept_name, <span class="fn">AVG</span>(salary) <span class="kw">AS</span> avg_salary
+<span class="kw">FROM</span> Instructor
+<span class="kw">GROUP BY</span> dept_name
+<span class="kw">HAVING</span> <span class="fn">AVG</span>(salary) &gt; 42000;
+
+<span class="cm">-- 7. Instructor details, salary DESC</span>
+<span class="kw">SELECT</span> * <span class="kw">FROM</span> Instructor
+<span class="kw">ORDER BY</span> salary <span class="kw">DESC</span>;</pre>
+            </div>
+
+            <h3 style="font-size:0.9rem;font-weight:600;margin:1rem 0 0.5rem;">WITH Clause (CTE)</h3>
+            <div class="code-block">
+              <div class="code-header"><span class="code-lang">SQL — WITH Clause</span><button class="copy-btn">Copy</button></div>
+              <pre><span class="cm">-- Find departments with maximum budget</span>
+<span class="kw">WITH</span> max_budget <span class="kw">AS</span> (
+  <span class="kw">SELECT</span> <span class="fn">MAX</span>(budget) <span class="kw">AS</span> max_bud <span class="kw">FROM</span> Department
+)
+<span class="kw">SELECT</span> dept_name
+<span class="kw">FROM</span> Department, max_budget
+<span class="kw">WHERE</span> Department.budget = max_budget.max_bud;
+
+<span class="cm">-- Departments where total salary > avg total salary</span>
+<span class="kw">WITH</span> dept_total <span class="kw">AS</span> (
+  <span class="kw">SELECT</span> dept_name, <span class="fn">SUM</span>(salary) <span class="kw">AS</span> total
+  <span class="kw">FROM</span> Instructor <span class="kw">GROUP BY</span> dept_name
+),
+avg_total <span class="kw">AS</span> (
+  <span class="kw">SELECT</span> <span class="fn">AVG</span>(total) <span class="kw">AS</span> avg_t <span class="kw">FROM</span> dept_total
+)
+<span class="kw">SELECT</span> dept_name <span class="kw">FROM</span> dept_total
+<span class="kw">WHERE</span> total > (<span class="kw">SELECT</span> avg_t <span class="kw">FROM</span> avg_total);</pre>
+            </div>
+
+            <h3 style="font-size:0.9rem;font-weight:600;margin:1rem 0 0.5rem;">COMMIT &amp; ROLLBACK</h3>
+            <div class="code-block">
+              <div class="code-header"><span class="code-lang">SQL — Transactions</span><button class="copy-btn">Copy</button></div>
+              <pre><span class="cm">-- Create a savepoint</span>
+<span class="kw">SAVEPOINT</span> sp1;
+
+<span class="cm">-- 17. Delete Finance instructors (can be undone)</span>
+<span class="kw">DELETE FROM</span> Instructor <span class="kw">WHERE</span> dept_name = <span class="str">'Finance'</span>;
+
+<span class="cm">-- Rollback to savepoint (undo delete)</span>
+<span class="kw">ROLLBACK TO</span> sp1;
+
+<span class="cm">-- 20. Give 3% raise if salary > 100000, else 5%</span>
+<span class="kw">UPDATE</span> Instructor
+<span class="kw">SET</span> salary = <span class="kw">CASE</span>
+  <span class="kw">WHEN</span> salary &gt; 100000 <span class="kw">THEN</span> salary * 1.03
+  <span class="kw">ELSE</span> salary * 1.05
+<span class="kw">END</span>;
+
+<span class="kw">COMMIT</span>; <span class="cm">-- permanently save changes</span></pre>
+            </div>
+          </div>
+        </div>
+
+        <!-- ---- LAB 5 ---- -->
+        <div class="lab-card" id="lab5">
+          <div class="lab-card-header">
+            <div>
+              <div class="lab-num">Lab No. 05</div>
+              <div class="lab-title">ER Model and SQL — Company Database</div>
+              <div class="lab-objective">Convert an ER diagram to relational schema and implement queries on the Company database.</div>
+            </div>
+          </div>
+          <div class="lab-body">
+            <h3 style="font-size:0.9rem;font-weight:600;margin-bottom:0.75rem;">Company Database Schema (from ER)</h3>
+            <div class="schema-box">EMPLOYEE (<span class="underline">SSN</span>, Fname, Lname, DOB, Address, Sex, Salary, Super_SSN, Dno)
+DEPARTMENT (<span class="underline">Dnumber</span>, Dname, Mgr_SSN, Mgr_start_date)
+DEPT_LOCATIONS (<span class="underline">Dnumber</span>, <span class="underline">Dlocation</span>)
+PROJECT (<span class="underline">Pnumber</span>, Pname, Plocation, Dnum)
+WORKS_ON (<span class="underline">ESSN</span>, <span class="underline">Pno</span>, Hours)
+DEPENDENT (<span class="underline">ESSN</span>, <span class="underline">Dependent_name</span>, Sex, DOB, Relationship)</div>
+
+            <h3 style="font-size:0.9rem;font-weight:600;margin:1rem 0 0.5rem;">Sample Queries</h3>
+            <div class="code-block">
+              <div class="code-header"><span class="code-lang">SQL — Company DB</span><button class="copy-btn">Copy</button></div>
+              <pre><span class="cm">-- 1. Birth date and address of 'John B. Smith'</span>
+<span class="kw">SELECT</span> DOB, Address <span class="kw">FROM</span> EMPLOYEE
+<span class="kw">WHERE</span> Fname=<span class="str">'John'</span> <span class="kw">AND</span> Lname=<span class="str">'Smith'</span>;
+
+<span class="cm">-- 2. Employees and supervisors in Research dept</span>
+<span class="kw">SELECT</span> E.Fname, E.Lname, E.Address
+<span class="kw">FROM</span> EMPLOYEE E, DEPARTMENT D
+<span class="kw">WHERE</span> D.Dname = <span class="str">'Research'</span> <span class="kw">AND</span> D.Dnumber = E.Dno;
+
+<span class="cm">-- 3. Distinct salaries</span>
+<span class="kw">SELECT DISTINCT</span> Salary <span class="kw">FROM</span> EMPLOYEE;
+
+<span class="cm">-- 4. Employee and their immediate supervisor</span>
+<span class="kw">SELECT</span> E.Fname <span class="kw">AS</span> Employee, S.Fname <span class="kw">AS</span> Supervisor
+<span class="kw">FROM</span> EMPLOYEE E, EMPLOYEE S
+<span class="kw">WHERE</span> E.Super_SSN = S.SSN;
+
+<span class="cm">-- 15. Sum, max, min, avg salary of all employees</span>
+<span class="kw">SELECT</span>
+  <span class="fn">SUM</span>(Salary) <span class="kw">AS</span> Total,
+  <span class="fn">MAX</span>(Salary) <span class="kw">AS</span> Maximum,
+  <span class="fn">MIN</span>(Salary) <span class="kw">AS</span> Minimum,
+  <span class="fn">AVG</span>(Salary) <span class="kw">AS</span> Average
+<span class="kw">FROM</span> EMPLOYEE;
+
+<span class="cm">-- 17. Project number, name, and employee count</span>
+<span class="kw">SELECT</span> P.Pnumber, P.Pname, <span class="fn">COUNT</span>(*) <span class="kw">AS</span> Emp_Count
+<span class="kw">FROM</span> PROJECT P, WORKS_ON W
+<span class="kw">WHERE</span> P.Pnumber = W.Pno
+<span class="kw">GROUP BY</span> P.Pnumber, P.Pname;
+
+<span class="cm">-- 18. Projects with more than 2 employees</span>
+<span class="kw">SELECT</span> P.Pnumber, P.Pname, <span class="fn">COUNT</span>(*) <span class="kw">AS</span> Emp_Count
+<span class="kw">FROM</span> PROJECT P, WORKS_ON W
+<span class="kw">WHERE</span> P.Pnumber = W.Pno
+<span class="kw">GROUP BY</span> P.Pnumber, P.Pname
+<span class="kw">HAVING</span> <span class="fn">COUNT</span>(*) &gt; 2;</pre>
+            </div>
+
+            <h3 style="font-size:0.9rem;font-weight:600;margin:1rem 0 0.5rem;">All Lab Exercise Questions</h3>
+            <ol class="exercise-list">
+              <li>Retrieve birth date and address of employee 'John B. Smith'.</li>
+              <li>For every project in 'Stanford', list project number, dept number, and manager's last name, address, and birth date.</li>
+              <li>Find all distinct salaries of employees.</li>
+              <li>For each employee, retrieve their name and their immediate supervisor's name.</li>
+              <li>List all project numbers involving an employee named 'Smith' (as worker or department manager).</li>
+              <li>Retrieve all employees residing in Houston, Texas.</li>
+              <li>Show resulting salaries if every employee on 'ProductX' gets a 10% raise.</li>
+              <li>Retrieve employees in department 5 with salary between 30,000 and 40,000.</li>
+              <li>List employees and their projects, ordered by department then last name, first name.</li>
+              <li>Retrieve names of employees with no supervisors.</li>
+              <li>Find employees with a dependent of the same name and sex.</li>
+              <li>Retrieve names of employees who have no dependents.</li>
+              <li>List managers who have at least one dependent.</li>
+              <li>Retrieve SSNs of employees working on projects 1, 2, or 3.</li>
+              <li>Find sum, max, min, and average salary of all employees.</li>
+              <li>Find sum, max, min, and average salary of Research department employees.</li>
+              <li>For each project, retrieve project number, name, and number of employees.</li>
+              <li>For projects with more than 2 employees, show project number, name, and count.</li>
+              <li>For departments with more than 5 employees, show dept number and count of employees earning more than 40,000.</li>
+            </ol>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="footer-inner">
+    <div class="footer-left">DBMS / SQL Practice Hub — IT 2254</div>
+    <div class="footer-links">
+      <a href="../index.html">Home</a>
+      <a href="../practice/sql-practice.html">SQL Practice</a>
+      <a href="../playground/sql-playground.html">Playground</a>
+    </div>
+  </div>
+</footer>
+<script src="../js/script.js"></script>
+</body>
+</html>

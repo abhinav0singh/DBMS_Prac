@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chapter 4 — Relational Model</title>
+  <link rel="stylesheet" href="../css/styles.css">
+</head>
+<body>
+
+<nav>
+  <div class="nav-inner">
+    <div class="nav-logo"><a href="../index.html" style="text-decoration:none;color:inherit;">DBMS<span>/</span>SQL</a></div>
+    <div class="nav-links">
+      <a href="../index.html">Home</a>
+      <a href="chapter1.html" class="active">Theory</a>
+      <a href="../practice/sql-practice.html">SQL Practice</a>
+      <a href="../labs/lab-exercises.html">Lab Exercises</a>
+      <a href="../playground/sql-playground.html">Playground</a>
+      <a href="../revision/cheat-sheet.html">Revision</a>
+    </div>
+    <button class="hamburger"><span></span><span></span><span></span></button>
+  </div>
+  <div class="mobile-menu">
+    <a href="../index.html">Home</a>
+    <a href="chapter1.html">Theory</a>
+    <a href="../practice/sql-practice.html">SQL Practice</a>
+    <a href="../labs/lab-exercises.html">Lab Exercises</a>
+    <a href="../playground/sql-playground.html">Playground</a>
+    <a href="../revision/cheat-sheet.html">Revision</a>
+  </div>
+</nav>
+
+<main>
+  <div class="container">
+    <div class="two-col" style="padding: 3rem 0;">
+      <aside class="sidebar">
+        <div class="sidebar-nav">
+          <div class="sidebar-nav-title">Chapters</div>
+          <a href="chapter1.html">01 · Introduction</a>
+          <a href="chapter2.html">02 · Data Models</a>
+          <a href="chapter3.html">03 · ER Model</a>
+          <a href="chapter4.html" class="active">04 · Relational Model</a>
+          <a href="chapter5.html">05 · SQL Intro</a>
+        </div>
+        <div class="sidebar-nav" style="margin-top:1rem;">
+          <div class="sidebar-nav-title">On This Page</div>
+          <a href="#overview">Structure</a>
+          <a href="#keys">Keys</a>
+          <a href="#integrity">Integrity Rules</a>
+          <a href="#algebra">Relational Algebra</a>
+          <a href="#normal">Normalisation</a>
+          <a href="#questions">Revision Q&A</a>
+        </div>
+      </aside>
+
+      <div>
+        <div class="page-header">
+          <div class="label">Chapter 04</div>
+          <h1>The Relational Model</h1>
+          <p>Formal structure of relational databases — relations, keys, integrity constraints, and relational algebra.</p>
+        </div>
+
+        <div class="content-section" id="overview">
+          <h2>Structure of Relational Databases</h2>
+          <p>The relational model is based on mathematical <strong>set theory</strong>. A relational database consists of a collection of <em>tables</em>, each of which is assigned a unique name.</p>
+          <h3>Formal Definitions</h3>
+          <div class="def-list">
+            <div class="def-item"><div class="def-term">Relation Schema</div><div class="def-desc">The name of the table + list of attributes. Written as R(A1, A2, ..., An). E.g., STUDENT(SID, Name, Age, Dept).</div></div>
+            <div class="def-item"><div class="def-term">Relation Instance</div><div class="def-desc">The current set of tuples (rows) in the table at a specific point in time.</div></div>
+            <div class="def-item"><div class="def-term">Degree/Arity</div><div class="def-desc">The number of attributes in a relation schema.</div></div>
+            <div class="def-item"><div class="def-term">Cardinality</div><div class="def-desc">The number of tuples (rows) in a relation instance.</div></div>
+            <div class="def-item"><div class="def-term">NULL</div><div class="def-desc">A special marker indicating unknown or missing value. Different from zero or empty string.</div></div>
+          </div>
+        </div>
+
+        <div class="content-section" id="keys">
+          <h2>Keys in the Relational Model</h2>
+          <div class="def-list">
+            <div class="def-item"><div class="def-term">Superkey</div><div class="def-desc">A set of one or more attributes that, taken together, uniquely identify a tuple in the relation. May contain redundant attributes.</div></div>
+            <div class="def-item"><div class="def-term">Candidate Key</div><div class="def-desc">A minimal superkey — no proper subset is also a superkey. A relation may have multiple candidate keys.</div></div>
+            <div class="def-item"><div class="def-term">Primary Key</div><div class="def-desc">The candidate key chosen by the database designer to identify tuples. Cannot be NULL. Underlined in schema.</div></div>
+            <div class="def-item"><div class="def-term">Alternate Key</div><div class="def-desc">A candidate key that was not selected as the primary key.</div></div>
+            <div class="def-item"><div class="def-term">Foreign Key</div><div class="def-desc">An attribute (or set) in relation R that refers to the primary key of relation S. Used to represent relationships between tables.</div></div>
+            <div class="def-item"><div class="def-term">Composite Key</div><div class="def-desc">A primary key consisting of two or more attributes. Used in junction tables for M:N relationships.</div></div>
+          </div>
+
+          <div class="info-box mt-sm">
+            <div class="info-title">Example: University Database Keys</div>
+            <p><code class="inline-code">STUDENT(<u>SID</u>, Name, Age, DeptName)</code><br>
+            <code class="inline-code">ENROLLS(<u>SID</u>, <u>CID</u>, Semester, Grade)</code> — SID is FK referencing STUDENT, CID is FK referencing COURSE</p>
+          </div>
+        </div>
+
+        <div class="content-section" id="integrity">
+          <h2>Integrity Constraints</h2>
+          <p>Integrity constraints ensure the correctness and consistency of data in the database.</p>
+          <div class="def-list">
+            <div class="def-item"><div class="def-term">Domain Constraint</div><div class="def-desc">Each attribute value must be from the attribute's domain. E.g., Age must be a positive integer.</div></div>
+            <div class="def-item"><div class="def-term">Entity Integrity</div><div class="def-desc">The primary key of any base relation cannot have NULL values. Every tuple must be uniquely identifiable.</div></div>
+            <div class="def-item"><div class="def-term">Referential Integrity</div><div class="def-desc">A foreign key value must match an existing primary key value in the referenced relation, or be NULL.</div></div>
+            <div class="def-item"><div class="def-term">Key Constraint</div><div class="def-desc">No two tuples can have the same value for all primary key attributes simultaneously.</div></div>
+          </div>
+
+          <h3>Handling Foreign Key Violations</h3>
+          <p>When a referencing tuple's foreign key value doesn't match any referenced tuple:</p>
+          <ul>
+            <li><strong>RESTRICT / NO ACTION</strong> — reject the violating operation (default)</li>
+            <li><strong>CASCADE</strong> — propagate the change (delete/update) to referencing tuples</li>
+            <li><strong>SET NULL</strong> — set the FK value to NULL</li>
+            <li><strong>SET DEFAULT</strong> — set the FK value to a default value</li>
+          </ul>
+        </div>
+
+        <div class="content-section" id="algebra">
+          <h2>Relational Algebra</h2>
+          <p>Relational algebra is a <strong>procedural query language</strong> that operates on relations and produces new relations as results. It forms the theoretical foundation of SQL.</p>
+          <h3>Fundamental Operations</h3>
+          <div class="def-list">
+            <div class="def-item"><div class="def-term">Selection (σ)</div><div class="def-desc">Selects tuples satisfying a predicate. σ<sub>condition</sub>(R) — equivalent to SQL WHERE clause.</div></div>
+            <div class="def-item"><div class="def-term">Projection (π)</div><div class="def-desc">Selects specific attributes. π<sub>A1,A2</sub>(R) — equivalent to SQL SELECT with specific columns.</div></div>
+            <div class="def-item"><div class="def-term">Union (∪)</div><div class="def-desc">R ∪ S — all tuples in R, or S, or both. Relations must be union-compatible (same degree, compatible domains).</div></div>
+            <div class="def-item"><div class="def-term">Set Difference (−)</div><div class="def-desc">R − S — tuples in R that are not in S.</div></div>
+            <div class="def-item"><div class="def-term">Cartesian Product (×)</div><div class="def-desc">R × S — all possible combinations of tuples from R and S. Used with selection for joins.</div></div>
+            <div class="def-item"><div class="def-term">Rename (ρ)</div><div class="def-desc">Renames a relation or its attributes. Useful to avoid ambiguity in self-joins.</div></div>
+          </div>
+          <h3>Additional Operations</h3>
+          <div class="def-list">
+            <div class="def-item"><div class="def-term">Natural Join (⋈)</div><div class="def-desc">Joins on common attributes, eliminating duplicates. R ⋈ S.</div></div>
+            <div class="def-item"><div class="def-term">Intersection (∩)</div><div class="def-desc">R ∩ S — tuples in both R and S. Equivalent to R − (R − S).</div></div>
+            <div class="def-item"><div class="def-term">Division (÷)</div><div class="def-desc">R ÷ S — tuples in R that are associated with all tuples in S. Used for "find all ... that relate to every ..."</div></div>
+            <div class="def-item"><div class="def-term">Aggregation (G)</div><div class="def-desc">Groups tuples and applies aggregate functions (SUM, AVG, COUNT, MIN, MAX).</div></div>
+          </div>
+        </div>
+
+        <div class="content-section" id="normal">
+          <h2>Introduction to Normalisation</h2>
+          <p><strong>Normalisation</strong> is the process of organising a relational schema to reduce redundancy and improve data integrity. It involves decomposing large tables into smaller ones based on <em>functional dependencies</em>.</p>
+          <h3>Functional Dependency</h3>
+          <p>A functional dependency X → Y means that each value of X uniquely determines the value of Y. If two tuples have the same X value, they must have the same Y value.</p>
+          <div class="def-list">
+            <div class="def-item"><div class="def-term">1NF</div><div class="def-desc">All attributes are atomic (no repeating groups, no multi-valued attributes). Foundation of the relational model.</div></div>
+            <div class="def-item"><div class="def-term">2NF</div><div class="def-desc">In 1NF, and every non-prime attribute is fully functionally dependent on the whole primary key (no partial dependency).</div></div>
+            <div class="def-item"><div class="def-term">3NF</div><div class="def-desc">In 2NF, and no non-prime attribute transitively depends on the primary key (no transitive dependency).</div></div>
+            <div class="def-item"><div class="def-term">BCNF</div><div class="def-desc">For every non-trivial functional dependency X → Y, X must be a superkey. Stronger than 3NF.</div></div>
+          </div>
+        </div>
+
+        <div class="content-section" id="questions">
+          <h2>Revision Questions</h2>
+          <ul class="questions-list">
+            <li>Define: superkey, candidate key, primary key, alternate key, and foreign key with examples.</li>
+            <li>Explain the entity integrity constraint and referential integrity constraint.</li>
+            <li>What are the four options for handling foreign key violations (ON DELETE/UPDATE)?</li>
+            <li>Explain the following relational algebra operations with examples: selection, projection, union, difference, Cartesian product.</li>
+            <li>What is a natural join? How does it differ from a Cartesian product?</li>
+            <li>What is a functional dependency? Give examples.</li>
+            <li>Explain 1NF, 2NF, and 3NF with examples. Why is normalisation important?</li>
+            <li>What is the difference between 3NF and BCNF?</li>
+          </ul>
+        </div>
+
+        <div style="display:flex; justify-content:space-between; padding: 2rem 0;">
+          <a href="chapter3.html" class="btn btn-outline">← ER Model</a>
+          <a href="chapter5.html" class="btn btn-outline">Next: SQL Intro →</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="footer-inner">
+    <div class="footer-left">DBMS / SQL Practice Hub</div>
+    <div class="footer-links">
+      <a href="../index.html">Home</a>
+      <a href="chapter5.html">Chapter 5</a>
+      <a href="../playground/sql-playground.html">Playground</a>
+    </div>
+  </div>
+</footer>
+<script src="../js/script.js"></script>
+</body>
+</html>

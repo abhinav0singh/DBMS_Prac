@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SQL Playground — DBMS Hub</title>
+  <link rel="stylesheet" href="../css/styles.css">
+  <style>
+    .playground-full { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; margin-top: 2rem; }
+    @media (max-width: 768px) { .playground-full { grid-template-columns: 1fr; } }
+    #sql-editor { min-height: 200px; tab-size: 2; }
+    .schema-sidebar { border: 1px solid var(--grey-200); border-radius: 4px; overflow: hidden; }
+    .schema-sidebar-header { padding: 0.65rem 1rem; background: var(--grey-100); border-bottom: 1px solid var(--grey-200); font-size: 0.75rem; font-weight: 600; font-family: var(--font-mono); }
+    .schema-item { padding: 0.75rem 1rem; border-bottom: 1px solid var(--grey-100); font-size: 0.78rem; }
+    .schema-item:last-child { border-bottom: none; }
+    .schema-table-name { font-weight: 600; font-family: var(--font-mono); font-size: 0.8rem; margin-bottom: 0.3rem; }
+    .schema-cols { color: var(--grey-500); font-family: var(--font-mono); font-size: 0.72rem; line-height: 1.6; }
+    .loading-overlay {
+      display: none; position: fixed; inset: 0;
+      background: rgba(255,255,255,0.9); z-index: 200;
+      align-items: center; justify-content: center;
+      flex-direction: column; gap: 1rem;
+    }
+    .loading-overlay.show { display: flex; }
+    .spinner { width: 32px; height: 32px; border: 3px solid var(--grey-200); border-top-color: var(--black); border-radius: 50%; animation: spin 0.8s linear infinite; }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    .status-bar { font-family: var(--font-mono); font-size: 0.72rem; color: var(--grey-500); padding: 0.4rem 1rem; background: var(--grey-100); border-top: 1px solid var(--grey-200); }
+  </style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-inner">
+    <div class="nav-logo"><a href="../index.html" style="text-decoration:none;color:inherit;">DBMS<span>/</span>SQL</a></div>
+    <div class="nav-links">
+      <a href="../index.html">Home</a>
+      <a href="../theory/chapter1.html">Theory</a>
+      <a href="../practice/sql-practice.html">SQL Practice</a>
+      <a href="../labs/lab-exercises.html">Lab Exercises</a>
+      <a href="sql-playground.html" class="active">Playground</a>
+      <a href="../revision/cheat-sheet.html">Revision</a>
+    </div>
+    <button class="hamburger"><span></span><span></span><span></span></button>
+  </div>
+  <div class="mobile-menu">
+    <a href="../index.html">Home</a>
+    <a href="../theory/chapter1.html">Theory</a>
+    <a href="../practice/sql-practice.html">SQL Practice</a>
+    <a href="../labs/lab-exercises.html">Lab Exercises</a>
+    <a href="sql-playground.html">Playground</a>
+    <a href="../revision/cheat-sheet.html">Revision</a>
+  </div>
+</nav>
+
+<div class="loading-overlay" id="loading">
+  <div class="spinner"></div>
+  <span style="font-family:var(--font-mono);font-size:0.82rem;color:var(--grey-700)">Loading SQLite engine…</span>
+</div>
+
+<main>
+  <div class="container">
+    <div class="page-header" style="margin-bottom:0;">
+      <div class="label">Live SQL Environment</div>
+      <h1>SQL Playground</h1>
+      <p>Run SQL queries directly in your browser using SQLite WebAssembly. Preloaded with sample tables — no setup needed.</p>
+    </div>
+
+    <!-- Sample Queries -->
+    <div class="sample-queries" style="margin-top:1.5rem;">
+      <div class="section-label">Quick Queries</div>
+      <div class="query-chips">
+        <span class="query-chip" data-query="SELECT * FROM STUDENT;">SELECT * FROM STUDENT</span>
+        <span class="query-chip" data-query="SELECT * FROM COURSE;">SELECT * FROM COURSE</span>
+        <span class="query-chip" data-query="SELECT * FROM ENROLLMENT;">SELECT * FROM ENROLLMENT</span>
+        <span class="query-chip" data-query="SELECT S.NAME, C.CNAME FROM STUDENT S JOIN ENROLLMENT E ON S.SID=E.SID JOIN COURSE C ON E.CID=C.CID;">Student + Course JOIN</span>
+        <span class="query-chip" data-query="SELECT DEPT, COUNT(*) AS COUNT FROM STUDENT GROUP BY DEPT ORDER BY COUNT DESC;">Students per Dept</span>
+        <span class="query-chip" data-query="SELECT C.CNAME, COUNT(E.SID) AS ENROLLED FROM COURSE C LEFT JOIN ENROLLMENT E ON C.CID=E.CID GROUP BY C.CNAME;">Enrolment per Course</span>
+        <span class="query-chip" data-query="SELECT NAME FROM STUDENT WHERE SID NOT IN (SELECT SID FROM ENROLLMENT);">Unenrolled Students</span>
+        <span class="query-chip" data-query="SELECT AVG(AGE) AS AVG_AGE, MAX(AGE) AS MAX_AGE, MIN(AGE) AS MIN_AGE FROM STUDENT;">Student Age Stats</span>
+      </div>
+    </div>
+
+    <div class="playground-full">
+      <!-- Left: Editor -->
+      <div>
+        <div class="editor-pane">
+          <div class="pane-header">
+            <span>SQL Editor</span>
+            <span id="db-status" style="color:var(--grey-500)">● Initialising…</span>
+          </div>
+          <textarea id="sql-editor" spellcheck="false" autocorrect="off" autocapitalize="off"
+            placeholder="-- Write your SQL here
+SELECT * FROM STUDENT;"></textarea>
+          <div class="editor-actions">
+            <button class="run-btn" id="run-btn" onclick="runQuery()">▶ Run Query</button>
+            <button class="clear-btn" onclick="clearEditor()">Clear</button>
+            <button class="clear-btn" onclick="resetDB()">↺ Reset DB</button>
+          </div>
+          <div class="status-bar" id="status-bar">Ready · SQLite 3 (sql.js via WebAssembly)</div>
+        </div>
+
+        <!-- Schema sidebar below editor on mobile, beside on desktop -->
+        <div class="schema-sidebar" style="margin-top:1rem;">
+          <div class="schema-sidebar-header">Loaded Tables</div>
+          <div class="schema-item">
+            <div class="schema-table-name">STUDENT</div>
+            <div class="schema-cols">SID INTEGER (PK)<br>NAME TEXT<br>AGE INTEGER<br>DEPT TEXT</div>
+          </div>
+          <div class="schema-item">
+            <div class="schema-table-name">COURSE</div>
+            <div class="schema-cols">CID INTEGER (PK)<br>CNAME TEXT<br>CREDITS INTEGER</div>
+          </div>
+          <div class="schema-item">
+            <div class="schema-table-name">ENROLLMENT</div>
+            <div class="schema-cols">SID INTEGER (FK→STUDENT)<br>CID INTEGER (FK→COURSE)<br>GRADE TEXT</div>
+          </div>
+          <div class="schema-item">
+            <div class="schema-table-name">EMPLOYEE</div>
+            <div class="schema-cols">EMP_NO INTEGER (PK)<br>EMP_NAME TEXT<br>DEPT_NO INTEGER<br>SALARY REAL</div>
+          </div>
+          <div class="schema-item">
+            <div class="schema-table-name">DEPARTMENT</div>
+            <div class="schema-cols">DEPT_NO INTEGER (PK)<br>DEPT_NAME TEXT<br>LOCATION TEXT</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right: Results -->
+      <div>
+        <div class="result-pane">
+          <div class="pane-header">
+            <span>Query Results</span>
+            <span id="row-count" style="color:var(--grey-500);font-size:0.72rem;"></span>
+          </div>
+          <div id="result-area">
+            <p class="result-msg" style="padding:1rem;">Run a query to see results here.</p>
+          </div>
+        </div>
+
+        <!-- Instructions -->
+        <div class="info-box" style="margin-top:1rem;">
+          <div class="info-title">Tips</div>
+          <p>• Press <strong>Ctrl+Enter</strong> (or Cmd+Enter) to run the query.<br>
+          • Use <strong>Reset DB</strong> to restore all sample data.<br>
+          • SQLite syntax — use TEXT, INTEGER, REAL (not VARCHAR2/NUMBER).<br>
+          • Multiple statements separated by <code class="inline-code">;</code> are supported.</p>
+        </div>
+
+        <!-- Example queries -->
+        <div style="margin-top:1.25rem;">
+          <div class="section-label">Try These Queries</div>
+          <div class="code-block" style="margin-top:0.5rem;">
+            <div class="code-header"><span class="code-lang">SQLite Examples</span><button class="copy-btn">Copy</button></div>
+            <pre><span class="cm">-- Create a new table</span>
+<span class="kw">CREATE TABLE</span> MARKS (
+  SID   <span class="tp">INTEGER</span>,
+  SUBJ  <span class="tp">TEXT</span>,
+  SCORE <span class="tp">REAL</span>
+);
+
+<span class="cm">-- Insert data</span>
+<span class="kw">INSERT INTO</span> MARKS <span class="kw">VALUES</span> (1, <span class="str">'DBMS'</span>, 85);
+<span class="kw">INSERT INTO</span> MARKS <span class="kw">VALUES</span> (2, <span class="str">'DBMS'</span>, 92);
+
+<span class="cm">-- Query with JOIN</span>
+<span class="kw">SELECT</span> S.NAME, M.SCORE
+<span class="kw">FROM</span> STUDENT S <span class="kw">JOIN</span> MARKS M <span class="kw">ON</span> S.SID = M.SID;
+
+<span class="cm">-- Aggregate query</span>
+<span class="kw">SELECT</span> DEPT, <span class="fn">COUNT</span>(*) <span class="kw">AS</span> STUDENTS, <span class="fn">AVG</span>(AGE)
+<span class="kw">FROM</span> STUDENT
+<span class="kw">GROUP BY</span> DEPT;</pre>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="footer-inner">
+    <div class="footer-left">DBMS / SQL Practice Hub · SQLite via sql.js</div>
+    <div class="footer-links">
+      <a href="../index.html">Home</a>
+      <a href="../labs/lab-exercises.html">Labs</a>
+      <a href="../revision/cheat-sheet.html">Cheat Sheet</a>
+    </div>
+  </div>
+</footer>
+
+<script src="../js/script.js"></script>
+<!-- sql.js from CDN -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/sql.js/1.10.2/sql-wasm.js"></script>
+<script>
+  let db = null;
+  let SQL = null;
+
+  const INIT_SQL = `
+    CREATE TABLE IF NOT EXISTS STUDENT (
+      SID INTEGER PRIMARY KEY,
+      NAME TEXT NOT NULL,
+      AGE INTEGER,
+      DEPT TEXT
+    );
+    INSERT INTO STUDENT VALUES (1, 'Alice',   20, 'CSE');
+    INSERT INTO STUDENT VALUES (2, 'Bob',     21, 'IT');
+    INSERT INTO STUDENT VALUES (3, 'Charlie', 19, 'CSE');
+    INSERT INTO STUDENT VALUES (4, 'Diana',   22, 'ECE');
+    INSERT INTO STUDENT VALUES (5, 'Evan',    20, 'IT');
+    INSERT INTO STUDENT VALUES (6, 'Fiona',   21, 'CSE');
+    INSERT INTO STUDENT VALUES (7, 'George',  23, 'MECH');
+
+    CREATE TABLE IF NOT EXISTS COURSE (
+      CID INTEGER PRIMARY KEY,
+      CNAME TEXT NOT NULL,
+      CREDITS INTEGER
+    );
+    INSERT INTO COURSE VALUES (101, 'Database Systems',      4);
+    INSERT INTO COURSE VALUES (102, 'Operating Systems',     4);
+    INSERT INTO COURSE VALUES (103, 'Computer Networks',     3);
+    INSERT INTO COURSE VALUES (104, 'Data Structures',       4);
+    INSERT INTO COURSE VALUES (105, 'Web Technologies',      3);
+
+    CREATE TABLE IF NOT EXISTS ENROLLMENT (
+      SID INTEGER REFERENCES STUDENT(SID),
+      CID INTEGER REFERENCES COURSE(CID),
+      GRADE TEXT,
+      PRIMARY KEY (SID, CID)
+    );
+    INSERT INTO ENROLLMENT VALUES (1, 101, 'A');
+    INSERT INTO ENROLLMENT VALUES (1, 102, 'B');
+    INSERT INTO ENROLLMENT VALUES (2, 101, 'A+');
+    INSERT INTO ENROLLMENT VALUES (2, 103, 'B+');
+    INSERT INTO ENROLLMENT VALUES (3, 104, 'A');
+    INSERT INTO ENROLLMENT VALUES (3, 101, 'B+');
+    INSERT INTO ENROLLMENT VALUES (4, 105, 'A');
+    INSERT INTO ENROLLMENT VALUES (5, 102, 'B');
+    INSERT INTO ENROLLMENT VALUES (6, 103, 'A');
+
+    CREATE TABLE IF NOT EXISTS DEPARTMENT (
+      DEPT_NO INTEGER PRIMARY KEY,
+      DEPT_NAME TEXT NOT NULL,
+      LOCATION TEXT
+    );
+    INSERT INTO DEPARTMENT VALUES (10, 'Engineering',  'Block A');
+    INSERT INTO DEPARTMENT VALUES (20, 'Marketing',    'Block B');
+    INSERT INTO DEPARTMENT VALUES (30, 'HR',           'Block C');
+    INSERT INTO DEPARTMENT VALUES (40, 'Finance',      'Block D');
+
+    CREATE TABLE IF NOT EXISTS EMPLOYEE (
+      EMP_NO INTEGER PRIMARY KEY,
+      EMP_NAME TEXT NOT NULL,
+      DEPT_NO INTEGER REFERENCES DEPARTMENT(DEPT_NO),
+      SALARY REAL
+    );
+    INSERT INTO EMPLOYEE VALUES (1, 'Ravi',    10, 45000);
+    INSERT INTO EMPLOYEE VALUES (2, 'Priya',   20, 38000);
+    INSERT INTO EMPLOYEE VALUES (3, 'Suresh',  10, 52000);
+    INSERT INTO EMPLOYEE VALUES (4, 'Anita',   30, 41000);
+    INSERT INTO EMPLOYEE VALUES (5, 'Kiran',   40, 67000);
+    INSERT INTO EMPLOYEE VALUES (6, 'Deepa',   10, 49000);
+    INSERT INTO EMPLOYEE VALUES (7, 'Arun',    20, 36000);
+  `;
+
+  async function initDB() {
+    document.getElementById('loading').classList.add('show');
+    try {
+      SQL = await initSqlJs({
+        locateFile: file => `https://cdnjs.cloudflare.com/ajax/libs/sql.js/1.10.2/${file}`
+      });
+      db = new SQL.Database();
+      db.run(INIT_SQL);
+      document.getElementById('db-status').textContent = '● Ready';
+      document.getElementById('db-status').style.color = '#2d7a2d';
+      document.getElementById('status-bar').textContent = 'Database ready · 5 tables loaded · SQLite 3';
+    } catch(e) {
+      document.getElementById('db-status').textContent = '● Error';
+      document.getElementById('db-status').style.color = '#c0392b';
+      showError('Failed to load SQLite: ' + e.message);
+    }
+    document.getElementById('loading').classList.remove('show');
+  }
+
+  function runQuery() {
+    if (!db) { showError('Database not ready yet. Please wait.'); return; }
+    const sql = document.getElementById('sql-editor').value.trim();
+    if (!sql) return;
+    const t0 = performance.now();
+    try {
+      const results = db.exec(sql);
+      const elapsed = (performance.now() - t0).toFixed(1);
+      if (results.length === 0) {
+        showSuccess('Query executed successfully. No rows returned.', elapsed);
+      } else {
+        showTable(results, elapsed);
+      }
+    } catch(e) {
+      showError(e.message);
+    }
+  }
+
+  function showTable(results, elapsed) {
+    const area = document.getElementById('result-area');
+    let html = '';
+    let totalRows = 0;
+
+    results.forEach(result => {
+      totalRows += result.values.length;
+      html += '<div style="overflow-x:auto;">';
+      html += '<table class="result-table"><thead><tr>';
+      result.columns.forEach(col => { html += `<th>${col}</th>`; });
+      html += '</tr></thead><tbody>';
+      result.values.forEach(row => {
+        html += '<tr>';
+        row.forEach(val => {
+          html += `<td>${val === null ? '<span style="color:#999;font-style:italic">NULL</span>' : val}</td>`;
+        });
+        html += '</tr>';
+      });
+      html += '</tbody></table></div>';
+    });
+
+    area.innerHTML = html;
+    document.getElementById('row-count').textContent = `${totalRows} row${totalRows !== 1 ? 's' : ''} · ${elapsed}ms`;
+    document.getElementById('status-bar').textContent = `${totalRows} row${totalRows !== 1 ? 's' : ''} returned in ${elapsed}ms`;
+  }
+
+  function showSuccess(msg, elapsed) {
+    document.getElementById('result-area').innerHTML =
+      `<p class="result-msg success" style="padding:1rem;">✓ ${msg}</p>`;
+    document.getElementById('row-count').textContent = elapsed ? `${elapsed}ms` : '';
+    document.getElementById('status-bar').textContent = msg + (elapsed ? ` (${elapsed}ms)` : '');
+  }
+
+  function showError(msg) {
+    document.getElementById('result-area').innerHTML =
+      `<p class="result-msg error" style="padding:1rem;">✗ ${msg}</p>`;
+    document.getElementById('row-count').textContent = '';
+    document.getElementById('status-bar').textContent = 'Error: ' + msg;
+  }
+
+  function clearEditor() {
+    document.getElementById('sql-editor').value = '';
+    document.getElementById('result-area').innerHTML = '<p class="result-msg" style="padding:1rem;">Run a query to see results here.</p>';
+    document.getElementById('row-count').textContent = '';
+  }
+
+  function resetDB() {
+    if (!SQL) return;
+    db.close();
+    db = new SQL.Database();
+    db.run(INIT_SQL);
+    showSuccess('Database reset. All sample data restored.');
+    document.getElementById('status-bar').textContent = 'Database reset · 5 tables loaded';
+  }
+
+  // Keyboard shortcut: Ctrl+Enter / Cmd+Enter to run
+  document.addEventListener('DOMContentLoaded', () => {
+    initDB();
+
+    document.getElementById('sql-editor').addEventListener('keydown', e => {
+      if ((e.ctrlKey || e.metaKey) && e.key === 'Enter') {
+        e.preventDefault();
+        runQuery();
+      }
+      // Tab key for indentation
+      if (e.key === 'Tab') {
+        e.preventDefault();
+        const ta = e.target;
+        const start = ta.selectionStart;
+        const end = ta.selectionEnd;
+        ta.value = ta.value.substring(0, start) + '  ' + ta.value.substring(end);
+        ta.selectionStart = ta.selectionEnd = start + 2;
+      }
+    });
+
+    // Query chips
+    document.querySelectorAll('.query-chip').forEach(chip => {
+      chip.addEventListener('click', () => {
+        document.getElementById('sql-editor').value = chip.dataset.query;
+        runQuery();
+      });
+    });
+  });
+</script>
+</body>
+</html>

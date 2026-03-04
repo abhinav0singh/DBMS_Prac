@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chapter 5 — Introduction to SQL</title>
+  <link rel="stylesheet" href="../css/styles.css">
+</head>
+<body>
+
+<nav>
+  <div class="nav-inner">
+    <div class="nav-logo"><a href="../index.html" style="text-decoration:none;color:inherit;">DBMS<span>/</span>SQL</a></div>
+    <div class="nav-links">
+      <a href="../index.html">Home</a>
+      <a href="chapter1.html" class="active">Theory</a>
+      <a href="../practice/sql-practice.html">SQL Practice</a>
+      <a href="../labs/lab-exercises.html">Lab Exercises</a>
+      <a href="../playground/sql-playground.html">Playground</a>
+      <a href="../revision/cheat-sheet.html">Revision</a>
+    </div>
+    <button class="hamburger"><span></span><span></span><span></span></button>
+  </div>
+  <div class="mobile-menu">
+    <a href="../index.html">Home</a>
+    <a href="chapter1.html">Theory</a>
+    <a href="../practice/sql-practice.html">SQL Practice</a>
+    <a href="../labs/lab-exercises.html">Lab Exercises</a>
+    <a href="../playground/sql-playground.html">Playground</a>
+    <a href="../revision/cheat-sheet.html">Revision</a>
+  </div>
+</nav>
+
+<main>
+  <div class="container">
+    <div class="two-col" style="padding: 3rem 0;">
+      <aside class="sidebar">
+        <div class="sidebar-nav">
+          <div class="sidebar-nav-title">Chapters</div>
+          <a href="chapter1.html">01 · Introduction</a>
+          <a href="chapter2.html">02 · Data Models</a>
+          <a href="chapter3.html">03 · ER Model</a>
+          <a href="chapter4.html">04 · Relational Model</a>
+          <a href="chapter5.html" class="active">05 · SQL Intro</a>
+        </div>
+        <div class="sidebar-nav" style="margin-top:1rem;">
+          <div class="sidebar-nav-title">On This Page</div>
+          <a href="#overview">SQL Overview</a>
+          <a href="#datatypes">Data Types</a>
+          <a href="#ddl">DDL Commands</a>
+          <a href="#dml">DML Commands</a>
+          <a href="#queries">Basic Queries</a>
+          <a href="#aggregate">Aggregate Functions</a>
+          <a href="#joins">Joins</a>
+          <a href="#questions">Revision Q&A</a>
+        </div>
+      </aside>
+
+      <div>
+        <div class="page-header">
+          <div class="label">Chapter 05</div>
+          <h1>Introduction to SQL</h1>
+          <p>SQL — the standard language for relational database management. DDL, DML, queries, and joins.</p>
+        </div>
+
+        <div class="content-section" id="overview">
+          <h2>What is SQL?</h2>
+          <p><strong>SQL (Structured Query Language)</strong> is the standard language for managing relational databases. Originally called SEQUEL, it was developed at IBM in the 1970s based on Codd's relational algebra. SQL is <em>declarative</em> — you specify <em>what</em> you want, not <em>how</em> to get it.</p>
+          <div class="def-list">
+            <div class="def-item"><div class="def-term">DDL</div><div class="def-desc">Data Definition Language — CREATE, ALTER, DROP, TRUNCATE, RENAME. Defines structure.</div></div>
+            <div class="def-item"><div class="def-term">DML</div><div class="def-desc">Data Manipulation Language — SELECT, INSERT, UPDATE, DELETE. Manipulates data.</div></div>
+            <div class="def-item"><div class="def-term">DCL</div><div class="def-desc">Data Control Language — GRANT, REVOKE. Controls access.</div></div>
+            <div class="def-item"><div class="def-term">TCL</div><div class="def-desc">Transaction Control Language — COMMIT, ROLLBACK, SAVEPOINT. Manages transactions.</div></div>
+          </div>
+        </div>
+
+        <div class="content-section" id="datatypes">
+          <h2>Common SQL / Oracle Data Types</h2>
+          <div class="def-list">
+            <div class="def-item"><div class="def-term">NUMBER(p,s)</div><div class="def-desc">Numeric data with precision p and scale s. E.g., NUMBER(8,2) for salary.</div></div>
+            <div class="def-item"><div class="def-term">VARCHAR2(n)</div><div class="def-desc">Variable-length character string up to n characters. Preferred in Oracle over VARCHAR.</div></div>
+            <div class="def-item"><div class="def-term">CHAR(n)</div><div class="def-desc">Fixed-length character string. Padded with spaces if shorter.</div></div>
+            <div class="def-item"><div class="def-term">DATE</div><div class="def-desc">Stores date and time. Oracle format default: 'DD-MON-YY'.</div></div>
+            <div class="def-item"><div class="def-term">CLOB</div><div class="def-desc">Character Large Object — for very large text data.</div></div>
+            <div class="def-item"><div class="def-term">BLOB</div><div class="def-desc">Binary Large Object — for images, audio, video files.</div></div>
+          </div>
+        </div>
+
+        <div class="content-section" id="ddl">
+          <h2>DDL — Data Definition Language</h2>
+          <h3>CREATE TABLE</h3>
+          <div class="code-block">
+            <div class="code-header"><span class="code-lang">SQL — Oracle</span><button class="copy-btn">Copy</button></div>
+            <pre><span class="kw">CREATE TABLE</span> STUDENT (
+  SID     <span class="tp">NUMBER</span>(5)        <span class="kw">PRIMARY KEY</span>,
+  NAME    <span class="tp">VARCHAR2</span>(50)    <span class="kw">NOT NULL</span>,
+  AGE     <span class="tp">NUMBER</span>(3),
+  DOB     <span class="tp">DATE</span>,
+  DEPT    <span class="tp">VARCHAR2</span>(20)
+);</pre>
+          </div>
+
+          <h3>ALTER TABLE</h3>
+          <div class="code-block">
+            <div class="code-header"><span class="code-lang">SQL — Oracle</span><button class="copy-btn">Copy</button></div>
+            <pre><span class="cm">-- Add a new column</span>
+<span class="kw">ALTER TABLE</span> STUDENT <span class="kw">ADD</span> (GENDER <span class="tp">CHAR</span>(1));
+
+<span class="cm">-- Modify existing column</span>
+<span class="kw">ALTER TABLE</span> STUDENT <span class="kw">MODIFY</span> (AGE <span class="tp">NUMBER</span>(3) <span class="kw">NOT NULL</span>);
+
+<span class="cm">-- Drop a column</span>
+<span class="kw">ALTER TABLE</span> STUDENT <span class="kw">DROP COLUMN</span> GENDER;
+
+<span class="cm">-- Rename table</span>
+<span class="kw">RENAME</span> STUDENT <span class="kw">TO</span> STUDENTS;</pre>
+          </div>
+
+          <h3>DROP &amp; TRUNCATE</h3>
+          <div class="code-block">
+            <div class="code-header"><span class="code-lang">SQL — Oracle</span><button class="copy-btn">Copy</button></div>
+            <pre><span class="cm">-- Remove all rows, keep structure (faster than DELETE)</span>
+<span class="kw">TRUNCATE TABLE</span> STUDENT;
+
+<span class="cm">-- Remove table and structure permanently</span>
+<span class="kw">DROP TABLE</span> STUDENT;</pre>
+          </div>
+        </div>
+
+        <div class="content-section" id="dml">
+          <h2>DML — Data Manipulation Language</h2>
+          <h3>INSERT</h3>
+          <div class="code-block">
+            <div class="code-header"><span class="code-lang">SQL — Oracle</span><button class="copy-btn">Copy</button></div>
+            <pre><span class="cm">-- Insert all columns</span>
+<span class="kw">INSERT INTO</span> STUDENT <span class="kw">VALUES</span> (101, <span class="str">'Alice'</span>, 20, <span class="str">'15-JAN-04'</span>, <span class="str">'CSE'</span>);
+
+<span class="cm">-- Insert specific columns</span>
+<span class="kw">INSERT INTO</span> STUDENT (SID, NAME) <span class="kw">VALUES</span> (102, <span class="str">'Bob'</span>);</pre>
+          </div>
+
+          <h3>UPDATE</h3>
+          <div class="code-block">
+            <div class="code-header"><span class="code-lang">SQL — Oracle</span><button class="copy-btn">Copy</button></div>
+            <pre><span class="cm">-- Update specific row</span>
+<span class="kw">UPDATE</span> STUDENT <span class="kw">SET</span> AGE = 21 <span class="kw">WHERE</span> SID = 101;
+
+<span class="cm">-- Update multiple columns</span>
+<span class="kw">UPDATE</span> STUDENT <span class="kw">SET</span> AGE = 22, DEPT = <span class="str">'IT'</span> <span class="kw">WHERE</span> SID = 102;
+
+<span class="cm">-- Update all rows</span>
+<span class="kw">UPDATE</span> STUDENT <span class="kw">SET</span> DEPT = <span class="str">'CSE'</span>;</pre>
+          </div>
+
+          <h3>DELETE</h3>
+          <div class="code-block">
+            <div class="code-header"><span class="code-lang">SQL — Oracle</span><button class="copy-btn">Copy</button></div>
+            <pre><span class="cm">-- Delete specific row</span>
+<span class="kw">DELETE FROM</span> STUDENT <span class="kw">WHERE</span> SID = 102;
+
+<span class="cm">-- Delete all rows (preserves structure, can ROLLBACK)</span>
+<span class="kw">DELETE FROM</span> STUDENT;</pre>
+          </div>
+        </div>
+
+        <div class="content-section" id="queries">
+          <h2>SELECT — Basic Queries</h2>
+          <div class="code-block">
+            <div class="code-header"><span class="code-lang">SQL — Oracle</span><button class="copy-btn">Copy</button></div>
+            <pre><span class="cm">-- Select all columns</span>
+<span class="kw">SELECT</span> * <span class="kw">FROM</span> STUDENT;
+
+<span class="cm">-- Select specific columns with alias</span>
+<span class="kw">SELECT</span> SID, NAME <span class="kw">AS</span> STUDENT_NAME <span class="kw">FROM</span> STUDENT;
+
+<span class="cm">-- Filter with WHERE</span>
+<span class="kw">SELECT</span> * <span class="kw">FROM</span> STUDENT <span class="kw">WHERE</span> AGE &gt; 20;
+
+<span class="cm">-- LIKE operator — % matches any chars, _ matches one char</span>
+<span class="kw">SELECT</span> * <span class="kw">FROM</span> STUDENT <span class="kw">WHERE</span> NAME <span class="kw">LIKE</span> <span class="str">'A%'</span>;
+
+<span class="cm">-- IN operator</span>
+<span class="kw">SELECT</span> * <span class="kw">FROM</span> STUDENT <span class="kw">WHERE</span> DEPT <span class="kw">IN</span> (<span class="str">'CSE'</span>, <span class="str">'IT'</span>);
+
+<span class="cm">-- BETWEEN operator</span>
+<span class="kw">SELECT</span> * <span class="kw">FROM</span> STUDENT <span class="kw">WHERE</span> AGE <span class="kw">BETWEEN</span> 18 <span class="kw">AND</span> 22;
+
+<span class="cm">-- ORDER BY (ASC is default)</span>
+<span class="kw">SELECT</span> * <span class="kw">FROM</span> STUDENT <span class="kw">ORDER BY</span> NAME <span class="kw">ASC</span>;
+
+<span class="cm">-- DISTINCT removes duplicates</span>
+<span class="kw">SELECT DISTINCT</span> DEPT <span class="kw">FROM</span> STUDENT;</pre>
+          </div>
+        </div>
+
+        <div class="content-section" id="aggregate">
+          <h2>Aggregate Functions &amp; GROUP BY</h2>
+          <div class="code-block">
+            <div class="code-header"><span class="code-lang">SQL — Oracle</span><button class="copy-btn">Copy</button></div>
+            <pre><span class="cm">-- Count, Sum, Avg, Min, Max</span>
+<span class="kw">SELECT</span> <span class="fn">COUNT</span>(*) <span class="kw">FROM</span> STUDENT;
+<span class="kw">SELECT</span> <span class="fn">SUM</span>(SALARY) <span class="kw">FROM</span> EMPLOYEE;
+<span class="kw">SELECT</span> <span class="fn">AVG</span>(SALARY), <span class="fn">MAX</span>(SALARY), <span class="fn">MIN</span>(SALARY) <span class="kw">FROM</span> EMPLOYEE;
+
+<span class="cm">-- GROUP BY — aggregate per group</span>
+<span class="kw">SELECT</span> DEPT, <span class="fn">COUNT</span>(*) <span class="kw">AS</span> NUM_STUDENTS
+<span class="kw">FROM</span> STUDENT
+<span class="kw">GROUP BY</span> DEPT;
+
+<span class="cm">-- HAVING — filter groups (not rows)</span>
+<span class="kw">SELECT</span> DEPT, <span class="fn">AVG</span>(SALARY) <span class="kw">AS</span> AVG_SAL
+<span class="kw">FROM</span> EMPLOYEE
+<span class="kw">GROUP BY</span> DEPT
+<span class="kw">HAVING</span> <span class="fn">AVG</span>(SALARY) &gt; 50000;</pre>
+          </div>
+          <div class="info-box mt-sm">
+            <div class="info-title">WHERE vs HAVING</div>
+            <p><strong>WHERE</strong> filters individual rows <em>before</em> grouping. <strong>HAVING</strong> filters groups <em>after</em> GROUP BY. You cannot use aggregate functions in a WHERE clause.</p>
+          </div>
+        </div>
+
+        <div class="content-section" id="joins">
+          <h2>Joins</h2>
+          <div class="code-block">
+            <div class="code-header"><span class="code-lang">SQL — Oracle</span><button class="copy-btn">Copy</button></div>
+            <pre><span class="cm">-- INNER JOIN — matching rows in both tables</span>
+<span class="kw">SELECT</span> S.NAME, C.CNAME
+<span class="kw">FROM</span> STUDENT S <span class="kw">INNER JOIN</span> ENROLLS E <span class="kw">ON</span> S.SID = E.SID
+              <span class="kw">INNER JOIN</span> COURSE C <span class="kw">ON</span> E.CID = C.CID;
+
+<span class="cm">-- LEFT OUTER JOIN — all rows from left + matched from right</span>
+<span class="kw">SELECT</span> S.NAME, E.CID
+<span class="kw">FROM</span> STUDENT S <span class="kw">LEFT JOIN</span> ENROLLS E <span class="kw">ON</span> S.SID = E.SID;
+
+<span class="cm">-- RIGHT OUTER JOIN</span>
+<span class="kw">SELECT</span> S.NAME, C.CNAME
+<span class="kw">FROM</span> STUDENT S <span class="kw">RIGHT JOIN</span> ENROLLS E <span class="kw">ON</span> S.SID = E.SID;
+
+<span class="cm">-- FULL OUTER JOIN — all rows from both tables</span>
+<span class="kw">SELECT</span> S.NAME, C.CNAME
+<span class="kw">FROM</span> STUDENT S <span class="kw">FULL OUTER JOIN</span> ENROLLS E <span class="kw">ON</span> S.SID = E.SID;
+
+<span class="cm">-- CROSS JOIN — Cartesian product</span>
+<span class="kw">SELECT</span> * <span class="kw">FROM</span> STUDENT <span class="kw">CROSS JOIN</span> COURSE;
+
+<span class="cm">-- SELF JOIN — join a table to itself</span>
+<span class="kw">SELECT</span> E1.NAME <span class="kw">AS</span> EMPLOYEE, E2.NAME <span class="kw">AS</span> MANAGER
+<span class="kw">FROM</span> EMPLOYEE E1, EMPLOYEE E2
+<span class="kw">WHERE</span> E1.MGR_ID = E2.EMP_ID;</pre>
+          </div>
+
+          <h3>Subqueries</h3>
+          <div class="code-block">
+            <div class="code-header"><span class="code-lang">SQL — Oracle</span><button class="copy-btn">Copy</button></div>
+            <pre><span class="cm">-- Subquery in WHERE</span>
+<span class="kw">SELECT</span> NAME <span class="kw">FROM</span> STUDENT
+<span class="kw">WHERE</span> SID <span class="kw">IN</span> (<span class="kw">SELECT</span> SID <span class="kw">FROM</span> ENROLLS <span class="kw">WHERE</span> CID = 101);
+
+<span class="cm">-- Correlated subquery</span>
+<span class="kw">SELECT</span> NAME, SALARY <span class="kw">FROM</span> EMPLOYEE E1
+<span class="kw">WHERE</span> SALARY &gt; (<span class="kw">SELECT</span> <span class="fn">AVG</span>(SALARY) <span class="kw">FROM</span> EMPLOYEE E2
+                <span class="kw">WHERE</span> E2.DEPT = E1.DEPT);</pre>
+          </div>
+        </div>
+
+        <div class="content-section" id="questions">
+          <h2>Revision Questions</h2>
+          <ul class="questions-list">
+            <li>What is SQL? Differentiate between DDL, DML, DCL and TCL with examples.</li>
+            <li>Write SQL to create a STUDENT table with SID (PK), Name, Age, and Department.</li>
+            <li>Explain the difference between DELETE, TRUNCATE, and DROP.</li>
+            <li>Write a query to find all employees whose salary is between 30000 and 60000.</li>
+            <li>What is the difference between WHERE and HAVING clauses?</li>
+            <li>Explain the different types of JOINs in SQL with examples.</li>
+            <li>Write a query to find the department with the highest average salary.</li>
+            <li>What is a subquery? Give an example of a correlated subquery.</li>
+          </ul>
+        </div>
+
+        <div style="display:flex; justify-content:space-between; padding: 2rem 0;">
+          <a href="chapter4.html" class="btn btn-outline">← Relational Model</a>
+          <a href="../practice/sql-practice.html" class="btn btn-primary">SQL Practice →</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="footer-inner">
+    <div class="footer-left">DBMS / SQL Practice Hub</div>
+    <div class="footer-links">
+      <a href="../index.html">Home</a>
+      <a href="../practice/sql-practice.html">SQL Practice</a>
+      <a href="../playground/sql-playground.html">Playground</a>
+    </div>
+  </div>
+</footer>
+<script src="../js/script.js"></script>
+</body>
+</html>

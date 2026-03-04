@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chapter 2 — Data Models</title>
+  <link rel="stylesheet" href="../css/styles.css">
+</head>
+<body>
+
+<nav>
+  <div class="nav-inner">
+    <div class="nav-logo"><a href="../index.html" style="text-decoration:none;color:inherit;">DBMS<span>/</span>SQL</a></div>
+    <div class="nav-links">
+      <a href="../index.html">Home</a>
+      <a href="chapter1.html" class="active">Theory</a>
+      <a href="../practice/sql-practice.html">SQL Practice</a>
+      <a href="../labs/lab-exercises.html">Lab Exercises</a>
+      <a href="../playground/sql-playground.html">Playground</a>
+      <a href="../revision/cheat-sheet.html">Revision</a>
+    </div>
+    <button class="hamburger"><span></span><span></span><span></span></button>
+  </div>
+  <div class="mobile-menu">
+    <a href="../index.html">Home</a>
+    <a href="chapter1.html">Theory</a>
+    <a href="../practice/sql-practice.html">SQL Practice</a>
+    <a href="../labs/lab-exercises.html">Lab Exercises</a>
+    <a href="../playground/sql-playground.html">Playground</a>
+    <a href="../revision/cheat-sheet.html">Revision</a>
+  </div>
+</nav>
+
+<main>
+  <div class="container">
+    <div class="two-col" style="padding: 3rem 0;">
+      <aside class="sidebar">
+        <div class="sidebar-nav">
+          <div class="sidebar-nav-title">Chapters</div>
+          <a href="chapter1.html">01 · Introduction</a>
+          <a href="chapter2.html" class="active">02 · Data Models</a>
+          <a href="chapter3.html">03 · ER Model</a>
+          <a href="chapter4.html">04 · Relational Model</a>
+          <a href="chapter5.html">05 · SQL Intro</a>
+        </div>
+        <div class="sidebar-nav" style="margin-top:1rem;">
+          <div class="sidebar-nav-title">On This Page</div>
+          <a href="#overview">Overview</a>
+          <a href="#types">Types of Models</a>
+          <a href="#hierarchical">Hierarchical</a>
+          <a href="#network">Network</a>
+          <a href="#relational">Relational</a>
+          <a href="#oo">Object-Oriented</a>
+          <a href="#summary">Summary</a>
+          <a href="#questions">Revision Q&A</a>
+        </div>
+      </aside>
+
+      <div>
+        <div class="page-header">
+          <div class="label">Chapter 02</div>
+          <h1>Data Models</h1>
+          <p>A survey of the major data models — how data is structured, represented, and manipulated.</p>
+        </div>
+
+        <div class="content-section" id="overview">
+          <h2>What is a Data Model?</h2>
+          <p>A <strong>data model</strong> is a collection of conceptual tools for describing data, data relationships, data semantics, and consistency constraints. It provides the means to describe the design of a database at the physical, logical, and view levels.</p>
+          <p>Data models can be categorised into:</p>
+          <ul>
+            <li><strong>Conceptual (High-level)</strong> — close to how users perceive data (e.g., ER Model)</li>
+            <li><strong>Representational / Logical (Implementation)</strong> — hides low-level details but can be implemented (e.g., Relational Model)</li>
+            <li><strong>Physical (Low-level)</strong> — describes how data is actually stored</li>
+          </ul>
+        </div>
+
+        <div class="content-section" id="types">
+          <h2>Types of Data Models</h2>
+          <div class="def-list">
+            <div class="def-item"><div class="def-term">Hierarchical Model</div><div class="def-desc">Organises data in a tree-like structure with parent-child relationships. IBM IMS is a classic example.</div></div>
+            <div class="def-item"><div class="def-term">Network Model</div><div class="def-desc">Extension of hierarchical allowing many-to-many relationships. CODASYL DBTG is a classic example.</div></div>
+            <div class="def-item"><div class="def-term">Relational Model</div><div class="def-desc">Uses tables (relations) to represent data and relationships. The most widely used model — basis for SQL.</div></div>
+            <div class="def-item"><div class="def-term">Object-Oriented Model</div><div class="def-desc">Combines OOP concepts with database capabilities. Supports complex data types and inheritance.</div></div>
+            <div class="def-item"><div class="def-term">Entity-Relationship Model</div><div class="def-desc">High-level conceptual model used to design databases before implementation. Uses ER diagrams.</div></div>
+          </div>
+        </div>
+
+        <div class="content-section" id="hierarchical">
+          <h2>Hierarchical Data Model</h2>
+          <p>The hierarchical model organises data into a tree structure where:</p>
+          <ul>
+            <li>Each node represents a <strong>record type</strong> (entity)</li>
+            <li>Relationships are represented as <strong>parent-child</strong> links</li>
+            <li>Each child node has exactly one parent (one-to-many only)</li>
+            <li>The topmost node is called the <strong>root</strong></li>
+          </ul>
+          <h3>Advantages</h3>
+          <ul>
+            <li>Simple structure, easy to understand</li>
+            <li>Good performance for 1:N relationships</li>
+            <li>Data integrity through parent-child constraints</li>
+          </ul>
+          <h3>Disadvantages</h3>
+          <ul>
+            <li>Cannot easily represent M:N relationships</li>
+            <li>Redundant data when representing shared relationships</li>
+            <li>Inflexible — structural changes require application rewrites</li>
+          </ul>
+        </div>
+
+        <div class="content-section" id="network">
+          <h2>Network Data Model</h2>
+          <p>The network model extends the hierarchical model. It represents data as a collection of records and relationships as <strong>sets</strong>:</p>
+          <ul>
+            <li>Supports <strong>many-to-many</strong> relationships</li>
+            <li>A record can have multiple parent records (unlike hierarchical)</li>
+            <li>Relationships are called <strong>sets</strong>; each set has an owner and members</li>
+            <li>Navigation through pointers/links</li>
+          </ul>
+          <h3>Key Concepts</h3>
+          <div class="def-list">
+            <div class="def-item"><div class="def-term">Set Type</div><div class="def-desc">A named relationship between two record types — one owner and many members.</div></div>
+            <div class="def-item"><div class="def-term">Owner</div><div class="def-desc">The record type on the "one" side of a set relationship.</div></div>
+            <div class="def-item"><div class="def-term">Member</div><div class="def-desc">The record type on the "many" side — can belong to multiple sets.</div></div>
+          </div>
+        </div>
+
+        <div class="content-section" id="relational">
+          <h2>Relational Data Model</h2>
+          <p>Proposed by E.F. Codd in 1970, the relational model represents data in the form of <strong>tables (relations)</strong>. It is the foundation of most modern DBMS including Oracle, MySQL, PostgreSQL, and SQL Server.</p>
+          <h3>Key Concepts</h3>
+          <div class="def-list">
+            <div class="def-item"><div class="def-term">Relation (Table)</div><div class="def-desc">A two-dimensional table with rows and columns. Each relation has a unique name.</div></div>
+            <div class="def-item"><div class="def-term">Tuple (Row)</div><div class="def-desc">A single record in a relation. Each tuple represents one instance of the entity.</div></div>
+            <div class="def-item"><div class="def-term">Attribute (Column)</div><div class="def-desc">A named property of the relation. Each attribute has a domain (set of allowed values).</div></div>
+            <div class="def-item"><div class="def-term">Domain</div><div class="def-desc">The set of possible values for an attribute. E.g., domain of Grade is {A,B,C,D,F}.</div></div>
+            <div class="def-item"><div class="def-term">Schema</div><div class="def-desc">The name of the relation and its attribute names. E.g., STUDENT(SID, Name, Age).</div></div>
+          </div>
+          <h3>Properties of a Relation</h3>
+          <ul>
+            <li>All values in a column must be from the same domain</li>
+            <li>Each row is unique — no duplicate tuples</li>
+            <li>Column order is insignificant</li>
+            <li>Row order is insignificant</li>
+            <li>Each cell contains exactly one value (atomic — 1NF)</li>
+          </ul>
+        </div>
+
+        <div class="content-section" id="oo">
+          <h2>Object-Oriented Data Model</h2>
+          <p>The object-oriented (OO) model combines principles of object-oriented programming with database management. Key features:</p>
+          <div class="def-list">
+            <div class="def-item"><div class="def-term">Object</div><div class="def-desc">Basic unit — encapsulates both state (data) and behaviour (methods).</div></div>
+            <div class="def-item"><div class="def-term">Class</div><div class="def-desc">A blueprint for objects with the same structure and behaviour.</div></div>
+            <div class="def-item"><div class="def-term">Inheritance</div><div class="def-desc">Classes can inherit attributes and methods from parent classes.</div></div>
+            <div class="def-item"><div class="def-term">Encapsulation</div><div class="def-desc">Data and methods are bundled; only the interface is exposed.</div></div>
+            <div class="def-item"><div class="def-term">OID</div><div class="def-desc">Each object has a unique Object Identifier independent of its values.</div></div>
+          </div>
+          <div class="info-box mt-sm">
+            <div class="info-title">Note</div>
+            <p>Object-Relational Databases (like Oracle) combine relational tables with OO features — supporting complex types, inheritance, and methods within SQL.</p>
+          </div>
+        </div>
+
+        <div class="content-section" id="summary">
+          <h2>Comparison of Data Models</h2>
+          <div class="def-list">
+            <div class="def-item"><div class="def-term">Hierarchical</div><div class="def-desc">Tree structure, 1:N only, fast for specific queries, inflexible. (e.g., IBM IMS)</div></div>
+            <div class="def-item"><div class="def-term">Network</div><div class="def-desc">Graph structure, M:N supported, complex navigation, record-at-a-time access. (e.g., CODASYL)</div></div>
+            <div class="def-item"><div class="def-term">Relational</div><div class="def-desc">Tables, M:N via FK, set-at-a-time access (SQL), simple, flexible, dominant model. (e.g., Oracle)</div></div>
+            <div class="def-item"><div class="def-term">Object-Oriented</div><div class="def-desc">Objects/classes, complex types, inheritance, good for CAD/multimedia. (e.g., db4o)</div></div>
+          </div>
+        </div>
+
+        <div class="content-section" id="questions">
+          <h2>Revision Questions</h2>
+          <ul class="questions-list">
+            <li>What is a data model? Why do we need data models?</li>
+            <li>Differentiate between conceptual, logical and physical data models.</li>
+            <li>Explain the hierarchical data model with a suitable example. State its limitations.</li>
+            <li>How does the network model overcome limitations of the hierarchical model?</li>
+            <li>Define the following in the context of the relational model: relation, tuple, attribute, domain, schema.</li>
+            <li>List and explain the properties that every relation must satisfy.</li>
+            <li>What are the advantages of the relational model over the hierarchical and network models?</li>
+            <li>Explain the key features of the object-oriented data model.</li>
+          </ul>
+        </div>
+
+        <div style="display:flex; justify-content:space-between; padding: 2rem 0;">
+          <a href="chapter1.html" class="btn btn-outline">← Chapter 1</a>
+          <a href="chapter3.html" class="btn btn-outline">Next: ER Model →</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="footer-inner">
+    <div class="footer-left">DBMS / SQL Practice Hub</div>
+    <div class="footer-links">
+      <a href="../index.html">Home</a>
+      <a href="chapter3.html">Chapter 3</a>
+      <a href="../playground/sql-playground.html">Playground</a>
+    </div>
+  </div>
+</footer>
+<script src="../js/script.js"></script>
+</body>
+</html>
